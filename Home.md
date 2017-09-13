@@ -12,3 +12,5 @@ Luego se activo el servidor OpenSSH con el comando **systemctl enable sshd.servi
 ## Issue 3:
 Se ingreso al archivo **epel.repo** y se cambio el **baseurl** por **http://ftp.inf.utfsm.cl/epel/7Server/x86_64/**
 Luego se corrio el comando **yum update** para actualizar.
+
+## Issue 1:
