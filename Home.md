@@ -14,3 +14,12 @@ Se ingreso al archivo **epel.repo** y se cambio el **baseurl** por **http://ftp.
 Luego se corrio el comando **yum update** para actualizar.
 
 ## Issue 1:
+Primero accedemos a las configuraciones de ntp con el comando **nano /etc/ntp.conf** y reemplazamos los servidores actuales por los siguientes:
+server 3.cl.pool.ntp.org
+server 0.south-america.pool.ntp.org
+server 2.south-america.pool.ntp.org
+
+Luego limitamos las queries en el mismo archivo modificando la linea:
+restrict default nomodify notrap nopeer noquery **kod limited**
+
+Por último reinciamos ntp con el comando **systemctl restart ntpd**
