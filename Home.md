@@ -26,3 +26,6 @@ Por último reinciamos ntp con el comando **systemctl restart ntpd**
 
 ## Issue 6
 Primero se creo el archivo */etc/yum.repos.d/nginx.repo* para poder agregar el repositorio de nginx y luego se instaló utilizando el comando **yum install nginx**
+Luego utilizando *systemctl* se inicio y activo el servicio de nginx con los siguientes comandos:
+* **systemctl start nginx**
+* **systemctl enable nginx**
