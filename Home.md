@@ -23,3 +23,6 @@ Luego limitamos las queries en el mismo archivo modificando la linea:
 restrict default nomodify notrap nopeer noquery **kod limited**
 
 Por último reinciamos ntp con el comando **systemctl restart ntpd**
+
+## Issue 6
+Primero se creo el archivo */etc/yum.repos.d/nginx.repo* para poder agregar el repositorio de nginx y luego se instaló utilizando el comando **yum install nginx**
