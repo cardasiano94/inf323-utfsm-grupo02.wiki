@@ -8,6 +8,23 @@ Luego se activo el servidor OpenSSH con el comando **systemctl enable sshd.servi
 
 ## Issue 5:
 
+Los pasos que se siguieron son los siguientes:
+
+# Formateo:
+
+* Primeramente se ingresa con parted a la segunda partición en la que se trabajará, la cual según el comando _lsblk_ muestra que es el disco **/dev/sdb**, el cual posee un tamaño de 5 GB.
+
+* Al ingresar con parted y usar el comando print, se muesta que el disco no tiene _label_, se le agrega esta con el comando mklabel y usamos el label _msdos_, el cual es el más común de los _label_ usados para computadores.
+
+* Para crear una partición dentro de **/dev/sdb**, se usa el comando dado en la documentación _mkpart_, en donde se asigna el tipo de partición como primaria, y se le asigna el inicio y final en la memoria como 512B (tamaño de la partición lógica) y el final como el tamaño de la partición (5 GB)
+
+* Ahora para asignarle el tipo de sistema de archivos, fuera de parted, se utiliza el comando _mkfs.ext4 /dev/sdb_. Se utilizó ext4 producto que es el sistema de archivos más estable en comparación a los otros a través de la calidad de las máquinas a utilizar.
+
+* Ahora, para finalizar con el formateo, se le agrega un nombre a la partición con _e2label_, se decidió ponerle de nombre **/servidor** para distinguir con facilidad la partición.
+
+# Automontado con FSTAB:
+
+*
 
 ## Issue 3:
 Se ingreso al archivo **epel.repo** y se cambio el **baseurl** por **http://ftp.inf.utfsm.cl/epel/7Server/x86_64/**
@@ -24,12 +41,11 @@ restrict default nomodify notrap nopeer noquery **kod limited**
 
 Por último reinciamos ntp con el comando **systemctl restart ntpd**
 
-## Issue 6:
+## Issue 6
 Primero se creo el archivo */etc/yum.repos.d/nginx.repo* para poder agregar el repositorio de nginx y luego se instaló utilizando el comando **yum install nginx**
 Luego utilizando *systemctl* se inicio y activo el servicio de nginx con los siguientes comandos:
 * **systemctl start nginx**
 * **systemctl enable nginx**
 
-## Issue 8:
-Comenzamos por crear un nuevo usuario al cual llamamos *administrador* y lo agregamos al grupo *wheel* para que pueda usar el comando **sudo**. Y nos logueamos al usuario usando **su - adminisitrador**.
-Luego creamos el directorio con el comando **sudo mkdir -p /var/www/grupo02.mosorio.me/html** y le otorgamos permisos con el comando **sudo chown -R $USER:$USER /var/www/grupo02.mosorio.me/html**. Continuamos modificando los permisos con el comando **sudo chmod -R 755 /var/www**
+## Issue 8
+Comenzamos por crear un nuevo usuario al cual llamamos *administrador* y lo agregamos al grupo *wheel* para que pueda usar el comando **sudo**.
