@@ -10,7 +10,7 @@ Luego se activo el servidor OpenSSH con el comando **systemctl enable sshd.servi
 
 Los pasos que se siguieron son los siguientes:
 
-# Formateo:
+### Formateo:
 
 * Primeramente se ingresa con parted a la segunda partición en la que se trabajará, la cual según el comando _lsblk_ muestra que es el disco **/dev/sdb**, el cual posee un tamaño de 5 GB.
 
@@ -22,7 +22,7 @@ Los pasos que se siguieron son los siguientes:
 
 * Ahora, para finalizar con el formateo, se le agrega un nombre a la partición con _e2label_, se decidió ponerle de nombre **/servidor** para distinguir con facilidad la partición.
 
-# Automontado con FSTAB:
+### Automontado con FSTAB:
 
 *
 
