@@ -29,3 +29,6 @@ Primero se creo el archivo */etc/yum.repos.d/nginx.repo* para poder agregar el r
 Luego utilizando *systemctl* se inicio y activo el servicio de nginx con los siguientes comandos:
 * **systemctl start nginx**
 * **systemctl enable nginx**
+
+## Issue 8
+Comenzamos por crear un nuevo usuario al cual llamamos *administrador* y lo agregamos al grupo *wheel* para que pueda usar el comando **sudo**.
