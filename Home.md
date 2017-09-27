@@ -47,6 +47,12 @@ Luego utilizando *systemctl* se inicio y activo el servicio de nginx con los sig
 * **systemctl start nginx**
 * **systemctl enable nginx**
 
+Luego corregimos el bug donde dice q falló en leer el PID con los siguientes comandos:
+* **mkdir /etc/systemd/system/nginx.service.d**
+* **printf "[Service]\nExecStartPost=/bin/sleep 0.1\n" > /etc/systemd/system/nginx.service.d/override.conf**
+* **systemctl daemon-reload**
+* **systemctl restart nginx**
+
 ## Issue 8
 Comenzamos por crear un nuevo usuario al cual llamamos *administrador* y lo agregamos al grupo *wheel* para que pueda usar el comando **sudo**. Nos logueamos al usuario usando su - adminisitrador. Luego creamos el directorio con el comando **sudo mkdir -p /srv/www/test/grupo02.mosorio.me/html** y le otorgamos permisos con el comando **sudo chown -R $USER:$USER /srv/www/test/grupo02.mosorio.me/html**. Continuamos modificando los permisos con el comando **sudo chmod -R 755 /srv/www**.
 Creamos la página *index.html* 
