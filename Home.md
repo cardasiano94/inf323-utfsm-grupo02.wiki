@@ -71,4 +71,4 @@ Ahora usamos como base para crear un server block el que viene por default en ng
 Ahora editamos el archivo de configuración con el comando **sudo nano /etc/nginx/sites-available/grupo02.mosorio.me.conf** y modificamos las siguientes lineas:
 * *server_name  grupo02.mosorio.me www.grupo02.mosorio.me;*
 * *root   /srv/www/test/grupo02.mosorio.me/html;*
-* y agremaos abajo de root la linea *try_files $uri $uri/ =404;*
+* y agregamos abajo de root la linea *try_files $uri $uri/ =404;*
