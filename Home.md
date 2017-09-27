@@ -59,3 +59,7 @@ Creamos la página *index.html*
 Luego creamos los directorios para almacenar los server blocks con los comandos:
 * **sudo mkdir /etc/nginx/sites-available**
 * **sudo mkdir /etc/nginx/sites-enabled**
+
+Luego le decimos a nginx que busque los server blocks en *sites-enabled* agregando al final del bloque *http{}* en el archivo */etc/nginx/nginx.conf* las siguientes lineas:
+* include /etc/nginx/sites-enabled/*.conf;
+* server_names_hash_bucket_size 64;
