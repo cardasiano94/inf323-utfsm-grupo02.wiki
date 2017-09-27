@@ -72,3 +72,6 @@ Ahora editamos el archivo de configuración con el comando **sudo nano /etc/ngin
 * *server_name  grupo02.mosorio.me www.grupo02.mosorio.me;*
 * *root   /srv/www/test/grupo02.mosorio.me/html;*
 * y agregamos abajo de root la linea *try_files $uri $uri/ =404;*
+
+Luego le hacemos saber a nginx que hemos creado el server block con el comando:
+** sudo ln -s /etc/nginx/sites-available/grupo02.mosorio.me.conf /etc/nginx/sites-enabled/grupo02.mosorio.me.conf**
