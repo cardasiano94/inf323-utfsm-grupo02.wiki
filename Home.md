@@ -67,3 +67,8 @@ Luego le decimos a nginx que busque los server blocks en *sites-enabled* agregan
 Ahora usamos como base para crear un server block el que viene por default en nginx:
 
 **sudo cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/grupo02.mosorio.me.conf**
+
+Ahora editamos el archivo de configuración con el comando **sudo nano /etc/nginx/sites-available/grupo02.mosorio.me.conf** y modificamos las siguientes lineas:
+* *server_name  grupo02.mosorio.me www.grupo02.mosorio.me;*
+* *root   /srv/www/test/grupo02.mosorio.me/html;*
+* y agremaos abajo de root la linea *try_files $uri $uri/ =404;*
