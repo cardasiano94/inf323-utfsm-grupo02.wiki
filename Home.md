@@ -65,4 +65,5 @@ Luego le decimos a nginx que busque los server blocks en *sites-enabled* agregan
 * server_names_hash_bucket_size 64;
 
 Ahora usamos como base para crear un server block el que viene por default en nginx:
+
 **sudo cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/grupo02.mosorio.me.conf**
