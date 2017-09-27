@@ -74,4 +74,4 @@ Ahora editamos el archivo de configuración con el comando **sudo nano /etc/ngin
 * y agregamos abajo de root la linea *try_files $uri $uri/ =404;*
 
 Luego le hacemos saber a nginx que hemos creado el server block con el comando:
-** sudo ln -s /etc/nginx/sites-available/grupo02.mosorio.me.conf /etc/nginx/sites-enabled/grupo02.mosorio.me.conf**
+** sudo ln -s /etc/nginx/sites-available/grupo02.mosorio.me.conf /etc/nginx/sites-enabled/grupo02.mosorio.me.conf** y reiniciamos nginx con **sudo systemctl restart nginx**
