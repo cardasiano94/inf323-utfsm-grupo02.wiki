@@ -24,8 +24,15 @@ Los pasos que se siguieron son los siguientes:
 
 ### Automontado con FSTAB:
 
-*
+* Para asegurar que la partición sea montada automáticamente al iniciar la máquina, se debe editar el archivo **/etc/fstab** agregando la UUID de la partición creada.
 
+* Para ver la UUID de esta partición, se utiliza el comando _blkid -o list_, y se identifica el UUID del disco del servidor.
+
+* Luego, se agrega una nueva línea dentro del archivo **fstab** con la UUID y el punto de montado (la etiqueta).
+
+* Para poder automatizar el montado para que se realice en el booteo de la máquina, se debe agregar una tercera opción dentro del archivo **fstab**, el cual viene después del tipo de sistema de archivos (en la cuarta columna) que debe decir _default_.
+
+* Una vez finalizada la edición de **fstab**, para poder montar la partición sin necesidad de reiniciar la máquina, se usa el comando _mount /disk_, siendo disk igual a servidor en nuestro caso.
 ## Issue 3:
 Se ingreso al archivo **epel.repo** y se cambio el **baseurl** por **http://ftp.inf.utfsm.cl/epel/7Server/x86_64/**
 Luego se corrio el comando **yum update** para actualizar.
