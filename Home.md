@@ -82,3 +82,19 @@ Ahora editamos el archivo de configuración con el comando **sudo nano /etc/ngin
 
 Luego le hacemos saber a nginx que hemos creado el server block con el comando:
 ** sudo ln -s /etc/nginx/sites-available/grupo02.mosorio.me.conf /etc/nginx/sites-enabled/grupo02.mosorio.me.conf** y reiniciamos nginx con **sudo systemctl restart nginx**
+
+## Issue 2
+
+Para poder configurar las interfaces de IP pública y privada, se debe especificar la información de estos dentro de la carpeta **/etc/sysconfig/network-scripts/**.
+
+* Para configurar ambas interfaces, se crean los archivos de texto para ambos, en nuestro caso existe el primero, para la IP privada, llamado _ifcfg-eth0_, por lo que se editará este y se creará el segundo, llamado _ifcfg-eth1_.
+
+* Para la configuración de la interfaz de la IP privada _eth0_, la información que se debe agregar es la siguiente:
+
+> DEVICE="eth0"
+ONBOOT=yes
+BOOTPROTO=none
+IPADDR=${IP_PRIVADA}
+NETMASK =255.255.255.0
+ONBOOT=yes
+IPV6INIT=no
