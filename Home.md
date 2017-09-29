@@ -91,7 +91,7 @@ Para poder configurar las interfaces de IP pública y privada, se debe especific
 
 * Para la configuración de la interfaz de la IP privada _eth0_, la información que se debe agregar es la siguiente:
 
-    `DEVICE="eth0"`\n
+    `DEVICE="eth0"`\s
     `ONBOOT=yes`
     BOOTPROTO=none
     IPADDR=${IP_PRIVADA}
