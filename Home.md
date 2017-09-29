@@ -91,7 +91,7 @@ Para poder configurar las interfaces de IP pública y privada, se debe especific
 
 * Para la configuración de la interfaz de la IP privada _eth0_, la información que se debe agregar es la siguiente:
 
-`DEVICE="eth0"    
+DEVICE="eth0"    
 
 ONBOOT=yes    
 
@@ -103,6 +103,26 @@ NETMASK =255.255.255.0
 
 ONBOOT=yes    
 
-IPV6INIT=no`
+IPV6INIT=no
 
-    
+* Para la configuración de la interfaz con IP pública _eth1_, se hace de manera similar: 
+
+DEVICE="eth1"    
+
+ONBOOT=yes    
+
+BOOTPROTO=none    
+
+IPADDR=204.87.169.120 
+
+NETMASK =255.255.255.248    
+
+GATEWAY =204.87.169.65    
+
+DNS1 =200.1.19.129    
+
+DNS2 =204.87.169.22    
+
+IPV6INIT=no    
+
+* Se consideran los DNS puesto que se debe poder acceder desde cualquier lugar que tenga permisos adecuados a la máquina.
