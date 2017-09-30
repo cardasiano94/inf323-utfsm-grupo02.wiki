@@ -126,3 +126,9 @@ DNS2 =204.87.169.22
 IPV6INIT=no    
 
 * Se consideran los DNS puesto que se debe poder acceder desde cualquier lugar que tenga permisos adecuados a la máquina.
+
+## Issue 9:
+
+* El modo enforced de SELINUX viene puesto por defecto, para saber si esta de esta forma ase debe ejecutar el comando _sestatus_, el cual para el caso nuestro mostró que estaba en el modo necesario.
+
+* Para poder ver de mejor forma los problemas que puede ocurrir con selinux es instalar el troubleshhooter de selinux. Para eso se instala con yum con el comando: _yum install setroubleshooter setools_.
