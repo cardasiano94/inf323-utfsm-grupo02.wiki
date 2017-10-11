@@ -132,3 +132,17 @@ IPV6INIT=no
 * El modo enforced de SELINUX viene puesto por defecto, para saber si esta de esta forma ase debe ejecutar el comando _sestatus_, el cual para el caso nuestro mostró que estaba en el modo necesario.
 
 * Para poder ver de mejor forma los problemas que puede ocurrir con selinux es instalar el troubleshhooter de selinux. Para eso se instala con yum con el comando: _yum install setroubleshooter setools_.
+
+## Issue 7:
+
+Para la zona publica se dejo la zona *public* y para la zona privada se dejo la zona *work* modificando los archivos:
+* **nano /etc/sysconfig/network-scripts/ifcfg-eth0** para la red privada
+* **nano /etc/sysconfig/network-scripts/ifcfg-eth1** para la red pública
+
+Por último agregamos los servicios http y https a la zona pública con los comandos:
+* ** firewall-cmd --permanent --zone=public --add-service=https **
+* ** firewall-cmd --permanent --zone=public --add-service=http **
+
+Y reiniciamos la red y el firewall:
+* **systemctl restart network**
+* **systemctl restart firewalld**
