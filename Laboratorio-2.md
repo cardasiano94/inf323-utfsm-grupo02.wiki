@@ -10,7 +10,7 @@ Luego de eso movemos los archivos a las carpetas correspondientes:
 Luego editamos el archivo de configuración **/etc/nginx/sites-enabled/grupo02.mosorio.me.conf** y agregamos la configuración Mozilla SSL Configuration Generator moderna y cambiamos las rutas del certificado y llave privada.
 Para el ssl_trusted_certificate usamos también el certificado fullchain.pem
 
-## Issue 17
+## Issue 10
 
 ### Instalación de PHP
 
@@ -19,3 +19,18 @@ Para el ssl_trusted_certificate usamos también el certificado fullchain.pem
 * Una vez instalado este repositorio toca instalar PHP, para eso se utilizo el comando _yum search php_ para poder ver cuales son los paquetes adecuados para la instalación de PHP.
 
 * Para instalar PHP en nginx se decidió instalar los paquetes *php70u*, *php70u-mysqlnd* y *php70u-fpm-nginx*. Para hacerlo basta con anteponer un _yum install_ antes de cada uno de estos paquetes.
+
+### Explicación de términos:
+
+* Un TCP socket es básicamente una dirección IP más un puerto, que representan un punto para recibir datos desde otro proceso, mientras que un Unix socket es un archivo de texto dentro del servidor que a través de permisos puede permitir la comunicación entre procesos. La gran diferencia entre estos 2 es que uno, al ser un archivo, sólo puede interactuar con otros procesos dentro del mismo servidor, lo cuál lo hace más seguro, además de ser más rápido.
+
+* Un usuario es cualquier persona que interactue con el equipo (o SO), mientras que un grupo es un conjunto de usuarios. Ambos términos se usan al momento de manejar permisos de los archivos dentro de la máquina, pudiéndose cambiar los permisos de lectura, escritura y ejecución para el usuario dueño de cierto archivo y el grupo dueño.
+
+* _pm.max_children_ es la cantidad de procesos que el proceso maestro de php puede crear para manejar las consultas a php-fpm. _pm.start_servers_ es la cantidad de procesos que creara php-fpm al iniciar el servicio. _pm.min_spare_servers_ permite determinar la cantidad mínima de procesos a crear al momento de manejar consultas para que se mantengan "en espera" (no usados). Por último, _pm.max_spare_servers_ define la cantidad deseable de procesos a crear al momento de tratar consultas para que se mantengan "en espera".
+Para definir algunos valores, primeramente _pm.max_children_ se puede calcular estimando la cantidad de memoria disponible para php. En el caso de nuestra máquina se tiene un total de 650MB disponibles aproximadamente (sin el proceso para ver la memoria utilizada y con nginx corriendo), luego se estima la cantidad de memoria usada por cada proceso de php-fpm y se divide por la memoria disponible para obtener un "máximo" de procesos hijos que puede tener. Para _pm.start_servers_ se debe considerar cuantas consultas se harán una vez se inicie el proceso para tomar en cuenta cuantos se crearán, considerando que no debe superar la cantidad de procesos máximos que puede tener. Para los procesos spare se debe tener en cuenta el flujo de consultas que habrá.
+
+*
+
+## Issue 11
+
+### Instalación de 
