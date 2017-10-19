@@ -42,7 +42,8 @@ Para definir algunos valores, primeramente _pm.max_children_ se puede calcular e
    fastcgi_index inex.php;
    fastcgi_param SCRIPT_FILENAME /srv/www/opencart$fastcgi_script_name;
    include fastcgi_params;
-}```
+}
+```
 
 * Este último bloque de código permite a los serverblock reconocer a los archivos PHP y los puede manejar gracias a _FastCGI_, siendo la línea que define a _fastcgi_param_ la que asigna DocumentRoot de la página.
 
