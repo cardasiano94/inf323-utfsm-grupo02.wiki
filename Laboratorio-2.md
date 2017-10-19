@@ -33,4 +33,21 @@ Para definir algunos valores, primeramente _pm.max_children_ se puede calcular e
 
 ## Issue 11
 
-### Instalación de 
+* Una vez instalado PHP, se deben configurar los server blocks de forma que estos puedan leer y manejar archivos php. Primeramente, para eso, las siguientes líneas de código fueron agregadas al serverblock que escucha en el puerto HTTPS, en el archivo */etc/nginx/sites-available/grupo02.mosorio.me.conf*:
+
+`root /srv/www/opencart/`
+
+```location ~/.php$ {
+   fastcgi_pass 127.0.0.1:9000;
+   fastcgi_index inex.php;
+   fastcgi_param SCRIPT_FILENAME /srv/www/opencart$fastcgi_script_name;
+   include fastcgi_params;
+}```
+
+* Este último bloque de código permite a los serverblock reconocer a los archivos PHP y los puede manejar gracias a _FastCGI_, siendo la línea que define a _fastcgi_param_ la que asigna DocumentRoot de la página.
+
+* Considerando que se escuchará al puerto TCP 127.0.0.1:9000 se debe entonces modificar el archivo que configura los pools de procesos de php-fpm, para eso, se debe primeramente editar dentro de nginx el archivo */etc/nginx/default.d/php-fpm.conf* para, editando que el puerto a escuchar sea 127.0.0.1:9000, comentando la línea con el socket unix.
+
+* Ahora se debe modificar el archivo */etc/php-fpm.d/www.conf*, dentro de este se debe modificar la línea que contiene el socket TCP a escuchar para que coincida con el que se puso en el serverblock de Nginx, también se debe descomentar la línea que contiene al usuario y grupo que podrán realizar la interacción con php-fpm, en este caso es _nginx_, por lo que se descomenta la línea `listen.acl_users = nginx`.
+
+
