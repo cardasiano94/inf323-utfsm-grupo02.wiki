@@ -72,4 +72,4 @@ location ~/.php$ {
 
 * Una vez dentro de la consola de _MySQL_, se debe crear una nueva base de datos, para eso ejecutamos el comando `CREATE DATABASE opencart`. (Fuente: https://dev.mysql.com/doc/refman/5.7/en/creating-database.html).
 
-* Por último se debe crear un nuevo usuario que sea el dueño de esta base de datos (aparte de root), para eso, primeramente se crea el usuario con el comando `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';`. Luego se le dan todos los privilegios dentro de la base de datos de opencart con la línea: `RANT ALL PRIVILEGES ON opencart.* TO 'opencartadmin'@'localhost';`
+* Por último se debe crear un nuevo usuario que sea el dueño de esta base de datos (aparte de root), para eso, primeramente se crea el usuario con el comando `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';`. Luego se le dan todos los privilegios dentro de la base de datos de opencart con la línea: `GRANT ALL PRIVILEGES ON opencart.* TO 'opencartadmin'@'localhost';`
