@@ -37,7 +37,8 @@ Para definir algunos valores, primeramente _pm.max_children_ se puede calcular e
 
 `root /srv/www/opencart/`
 
-```location ~/.php$ {
+```
+location ~/.php$ {
    fastcgi_pass 127.0.0.1:9000;
    fastcgi_index inex.php;
    fastcgi_param SCRIPT_FILENAME /srv/www/opencart$fastcgi_script_name;
