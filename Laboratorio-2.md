@@ -40,7 +40,7 @@ Para definir algunos valores, primeramente _pm.max_children_ se puede calcular e
 ```
 location ~/.php$ {
    fastcgi_pass 127.0.0.1:9000;
-   fastcgi_index inex.php;
+   fastcgi_index index.php;
    fastcgi_param SCRIPT_FILENAME /srv/www/opencart$fastcgi_script_name;
    include fastcgi_params;
 }
@@ -52,4 +52,8 @@ location ~/.php$ {
 
 * Ahora se debe modificar el archivo */etc/php-fpm.d/www.conf*, dentro de este se debe modificar la línea que contiene el socket TCP a escuchar para que coincida con el que se puso en el serverblock de Nginx, también se debe descomentar la línea que contiene al usuario y grupo que podrán realizar la interacción con php-fpm, en este caso es _nginx_, por lo que se descomenta la línea `listen.acl_users = nginx`.
 
+* Una vez configurado el serverblock, se deben modificar los permisos de la carpeta que contiene el servidor de forma que nginx pueda leer y mostrar estas carpetas cuando algún usuario la pida. Para eso, seguimos lo dicho por http://nginxlibrary.com/403-forbidden-error/, en donde dice que debemos configurar los permisos de los directorios a 755 y los permisos del directorio que contiene directamente los php a 644, cambiando su dueño a nginx. Para todo esto basta con realizar los comandos en la carpeta raíz: `chmod -R 755 /srv/`, `chown -R nginx:nginx /srv/www/opencart`, `chmod -R 644 /srv/www/opencart/`.
 
+* Por último, al ejecutar el comando `sealert -a /var/log/audit/audit.log`, se puede ver que selinux no permite que nginx pueda utilizar las carpetas php y recomienda diversas soluciones. Se escoge la opción con más confiabilidad, la cuál es: `/sbin/restorecon/ -v /srv/www/opencart/index.php`. Esta misma acción se repite para los otros php.
+
+## Issue 12
