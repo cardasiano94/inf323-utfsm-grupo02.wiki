@@ -57,3 +57,13 @@ location ~/.php$ {
 * Por último, al ejecutar el comando `sealert -a /var/log/audit/audit.log`, se puede ver que selinux no permite que nginx pueda utilizar las carpetas php y recomienda diversas soluciones. Se escoge la opción con más confiabilidad, la cuál es: `/sbin/restorecon/ -v /srv/www/opencart/index.php`. Esta misma acción se repite para los otros php.
 
 ## Issue 12
+
+### Instalación de Percona Server
+
+* Siguiendo la documentación, para instalación de Percona se instalan primeramente los repositorios asociados a Percona, utilizando el comando: `yum install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm`
+
+* Luego se realiza la instalación de la última versión de Percona: `yum install Percona-Server-server-57`
+
+### Creación de base de datos y usuario para OpenCart
+
+* 
