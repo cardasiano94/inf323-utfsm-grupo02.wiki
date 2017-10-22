@@ -79,4 +79,5 @@ location ~/.php$ {
 
 ## Issue 16
 Dentro de el archivo de configuración de nginx localizado en */etc/nginx/nginx.conf*, editamos los parámetros de *worker_processes* como 1 debido a que es la cantidad de CPU cores disponibles (obtenidos con el comando **grep processor /proc/cpuinfo | wc -l**) y de *worker_connections* como 1024, ya que es el limite de nuestro core (obtenido con el comando **ulimit -n**).
+
 Agregamos en la sección de http la linea *server_tokens off;* para indicar que queremos deshabilitar el mostrar la versión de nginx cuando ocurra un error.
