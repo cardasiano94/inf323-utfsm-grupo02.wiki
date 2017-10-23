@@ -18,7 +18,7 @@ Para el ssl_trusted_certificate usamos también el certificado fullchain.pem
 
 * Una vez instalado este repositorio toca instalar PHP, para eso se utilizo el comando _yum search php_ para poder ver cuales son los paquetes adecuados para la instalación de PHP.
 
-* Para instalar PHP en nginx se decidió instalar los paquetes *php70u*, *php70u-mysqlnd* y *php70u-fpm-nginx*. Para hacerlo basta con anteponer un _yum install_ antes de cada uno de estos paquetes.
+* Para instalar PHP en nginx se decidió instalar los paquetes *php70u*, *php70u-mysqlnd*, *php70u-fpm-nginx*, *php70u-json*. Para hacerlo basta con anteponer un _yum install_ antes de cada uno de estos paquetes.
 
 ### Explicación de términos:
 
@@ -76,6 +76,22 @@ location ~/.php$ {
 
 ## Issue 13
 
+* Siguiendo las instrucciones dadas en el repositorio de OpenCart, se utilizó wget para obtener el repositorio de GitHub, se movió el directorio *upload* a la dirección `/srv/www/` y se renombró los archivos mencionados en la guía de instalación.
+
+* Respecto a los permisos, se reviso con el comando `ll -l` cada uno de los directorios mencionados y para asegurarse que tuvieran permisos de escritura las carpetas, bastaba con cambiar de dueño a estas carpetas, para eso, se utiliza el comando `chown nginx:nginx /directorio/` en todas las carpetas seleccionadas.
+
+* Se realiza el comando `sealert -a /var/log/audit/audit.log` y se encuentran los mismos errores que ocurrieron hace 2 issues. Por lo que se realizan los comandos recomendados: `/sbin/restorecon -a /srv/www/opencart/...`. Para ahorrarse la enorme cantidad de archivos, se agrega -R al comando para hacerlo en todos los subdirectorios.
+
+* Nuevamente se realiza el mismo comando y muestra errores similares para las carpetas *logs* y *session* dentro de `/srv/www/opencart/system/storage/`, por lo que se ejecutan los comandos recomendados:
+
+``` 
+semanage fcontext -a -t httpd_sys_rw_content_t 'session (o logs)'
+restorecon -v 'session (o logs)' 
+```
+
+Sin embargo, al realizar los comandos, reiniciar los logs de selinux e intentar reproducir el caso de uso que arrojo el error, vuelve a aparecer el mismo error, por lo que se realiza el segundo comando recomendado por *sealert*, el cual es `setsebool -P http_unified 1`.
+
+* Se reinicia el servicio de auditd, se vuelven a hacer los casos de uso para revisar si aún persiste el error y este ya no se encuentra.
 
 ## Issue 16
 Dentro de el archivo de configuración de nginx localizado en */etc/nginx/nginx.conf*, editamos los parámetros de *worker_processes* como 1 debido a que es la cantidad de CPU cores disponibles (obtenidos con el comando **grep processor /proc/cpuinfo | wc -l**) y de *worker_connections* como 1024, ya que es el limite de nuestro core (obtenido con el comando **ulimit -n**).
