@@ -68,11 +68,11 @@ location ~/.php$ {
 
 * Una vez instalado Percona server, se deben crear tanto la base de datos como el usuario asociado a OpenCar. Para esto, primeramente se inician los servicios de _MySQL_ con `systemctl start mysql.service`.
 
-* Luego se debe ingresar a la consola de _MySQL_, para eso uno se debe logear con algún usuario y clave. Por la forma en que se instaló Percona, un usuario y clave ya se crearon de manera automática, para poder encontrar la clave que se autogeneró, se tiene que revisar el log de _MySQL_ en el directorio `sudo grep 'temporary password' /var/log/mysqld.log` (Fuente: https://dev.mysql.com/doc/refman/5.7/en/linux-installation-yum-repo.html), luego le cambiamos la contraseña utilizando el comando `ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyNewPass';`.
+* Luego se debe ingresar a la consola de _MySQL_, para eso uno se debe logear con algún usuario y clave. Por la forma en que se instaló Percona, un usuario y clave ya se crearon de manera automática, para poder encontrar la clave que se autogeneró, se tiene que revisar el log de _MySQL_ en el directorio `sudo grep 'temporary password' /var/log/mysqld.log` (Fuente: https://dev.mysql.com/doc/refman/5.7/en/linux-installation-yum-repo.html), luego le cambiamos la contraseña utilizando el comando `ALTER USER 'root'@'localhost' IDENTIFIED BY 'Bol@1234';`.
 
 * Una vez dentro de la consola de _MySQL_, se debe crear una nueva base de datos, para eso ejecutamos el comando `CREATE DATABASE opencart;`. (Fuente: https://dev.mysql.com/doc/refman/5.7/en/creating-database.html).
 
-* Por último se debe crear un nuevo usuario que sea el dueño de esta base de datos (aparte de root), para eso, primeramente se crea el usuario con el comando `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';`. Luego se le dan todos los privilegios dentro de la base de datos de opencart con la línea: `GRANT ALL PRIVILEGES ON opencart.* TO 'opencartadmin'@'localhost';` (Fuente: https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql).
+* Por último se debe crear un nuevo usuario que sea el dueño de esta base de datos (aparte de root), para eso, primeramente se crea el usuario con el comando `CREATE USER 'opencartadmin'@'localhost' IDENTIFIED BY 'Hol@1234';`. Luego se le dan todos los privilegios dentro de la base de datos de opencart con la línea: `GRANT ALL PRIVILEGES ON opencart.* TO 'opencartadmin'@'localhost';` (Fuente: https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql).
 
 ## Issue 13
 
