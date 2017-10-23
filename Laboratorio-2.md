@@ -105,9 +105,118 @@ Agregamos en la sección de http la linea *server_tokens off;* para indicar que 
 Por último, dentro del archivo *nginx.conf* se encuentran las variables error_log a la cual le asignamos **/var/log/nginx/error.log warn;** y access_log con el valor **/var/log/nginx/access.log  main;** para indicar donde se guardaran los log.
 
 ## Issue 14
-Primero configuramos la nueva maquina para que acepte conexiones por ssh de la maquina pública, luego instalamos ansible con el comando **yum install ansible** y configuramos el archivo hosts con el comando  **nano /etc/ansible/hosts** y agregamos:
+
+### Instalación de ansible
+
+* Primero configuramos la nueva maquina para que acepte conexiones por ssh de la maquina pública, luego instalamos ansible con el comando **yum install ansible** y configuramos el archivo hosts con el comando  **nano /etc/ansible/hosts** y agregamos:
 
 ``` 
 [maquina_privada]
 privada ansible_ssh_host=10.10.15.195
 ``` 
+
+### Creación de Ansible Playbooks
+
+* Se decidió crear 3 archivos, llamados *nginx.yml*, *php-fpm.yml* y *serverblocks.yml*. Estos se encargarán de instalar nginx, php-fpm y crear los serverblocks junto a configurar nginx para que los incluya y agregar los certificados.
+
+* El primer ansible: nginx.yml, se le agregó el siguiente contenido:
+
+```
+---
+- hosts: all
+  become: true
+  vars:
+    nginx_repo_path: /etc/yum.repos.d/nginx.repo
+  tasks:
+    - name: Creacion archivo de configuración de repositorios Nginx
+      file: path={{ nginx_repo_path }} state=touch owner=root group=root
+
+    - name: Crear archivo nginx.repo y agregarle la configuración de los repositorios
+      template: src=repo_nginx.tpl dest={{ nginx_repo_path }}
+
+    - name: Instalación de nginx
+      yum: name=nginx state=latest
+
+    - name: Iniciar y mantener iniciado nginx al rebootear
+      command: "{{ item }}"
+      with_items:
+         - systemctl start nginx
+         - systemctl enable nginx
+```
+
+* Al segundo ansible php-fpm.yml se le agregó el siguiente código:
+
+```
+
+---
+- hosts: all
+  become: true
+  vars:
+    ius_repo_url: https://centos7.iuscommunity.org/ius-release.rpm
+  tasks:
+    - name: Instalación del repositorio ius
+      yum: name={{ ius_repo_url }}
+
+    - name: Instalación de php
+      yum: name={{ item }} state=latest
+      with_items:
+         - php70u
+         - php70u-mysqlnd
+         - php70u-fpm-nginx
+         - php70u-json
+      #notify: iniciar php-fpm
+
+    - name: Inicio del servicio y autoinicio al booteo
+      command: "{{ item }}"
+      with_items:
+         - systemctl start php-fpm
+         - systemctl enable php-fpm
+
+```
+
+* En serverblocks.yml se agregaron las siguientes líneas:
+
+```
+---
+- hosts: all
+  become: true
+  vars:
+    html_root: /srv/www/test/grupo02.mosorio.me/html
+    nginxowner_path: /srv/www/test
+    nginx_root: /etc/nginx/
+    cert_root: /etc/pki/tls/certs/
+    key_root: /etc/pki/tls/private/
+    conf_file: grupo02.mosorio.me.conf
+  tasks:
+    - name: Crear el archivo html
+      file: path={{ html_root }} state=directory force=yes owner=root group=root
+
+    - name: Cambiar el dueño desde test hacia abajo
+      file: path={{ nginxowner_path }} owner=nginx group=nginx recurse=yes
+
+    - name: Creacion de pagina test de html
+      template: src=index.html dest={{ html_root }} force=no
+
+    - debug: msg={{nginx_root}}sites-available
+
+    - name: Crear las carpetas sites-available y enable
+      file: path={{ nginx_root }}{{ item }} state=directory owner=root group=root
+      with_items:
+         - sites-available
+         - sites-enabled
+
+    - name: Modificar el archivo nginx.conf para agregar sites-enabled
+      template: src=nginxconf.tpl dest={{nginx_root}}nginx.conf
+
+    - name: Agregar los certificados a la máquina
+      template: src={{ item.nombre }} dest={{ item.destino }} force=no
+      with_items:
+         - { nombre: 'fullchain.pem', destino: "{{cert_root}}" }
+         - { nombre: 'private.key', destino: "{{key_root}}" }
+         - { nombre: "{{conf_file}}", destino: "{{nginx_root}}sites-available" }
+
+    - name: Copiar en sites-enabled la configuración
+      command: ln -s "{{nginx_root}}sites-available/{{conf_file}}" "{{nginx_root}}sites-enabled/{{conf_file}}"
+```
+
+Para la mayoría de los tasks se utilizaron templates, estos mismos se encuentran dentro de la misma carpeta donde están los Playbooks, los cuales se encuentran en `/etc/ansible/ansible-playbooks/`
