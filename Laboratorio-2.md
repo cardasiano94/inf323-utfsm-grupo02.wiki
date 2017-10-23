@@ -29,7 +29,7 @@ Para el ssl_trusted_certificate usamos también el certificado fullchain.pem
 * _pm.max_children_ es la cantidad de procesos que el proceso maestro de php puede crear para manejar las consultas a php-fpm. _pm.start_servers_ es la cantidad de procesos que creara php-fpm al iniciar el servicio. _pm.min_spare_servers_ permite determinar la cantidad mínima de procesos a crear al momento de manejar consultas para que se mantengan "en espera" (no usados). Por último, _pm.max_spare_servers_ define la cantidad deseable de procesos a crear al momento de tratar consultas para que se mantengan "en espera".
 Para definir algunos valores, primeramente _pm.max_children_ se puede calcular estimando la cantidad de memoria disponible para php. En el caso de nuestra máquina se tiene un total de 650MB disponibles aproximadamente (sin el proceso para ver la memoria utilizada y con nginx corriendo), luego se estima la cantidad de memoria usada por cada proceso de php-fpm y se divide por la memoria disponible para obtener un "máximo" de procesos hijos que puede tener. Para _pm.start_servers_ se debe considerar cuantas consultas se harán una vez se inicie el proceso para tomar en cuenta cuantos se crearán, considerando que no debe superar la cantidad de procesos máximos que puede tener. Para los procesos spare se debe tener en cuenta el flujo de consultas que habrá.
 
-*
+*slowlog es una herramienta de mysql que permite debuggear o capturar queries lentas de esta manera podemos determinar que funciones se demoran más que el tiempo especificado. Los casos en los que lo ocuparía sería para queries que requieran obtener grandes cantidades de datos como, por ejemplo el obtener todos los productos tecnológicos.
 
 ## Issue 11
 
