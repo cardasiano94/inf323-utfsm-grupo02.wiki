@@ -93,6 +93,10 @@ Sin embargo, al realizar los comandos, reiniciar los logs de selinux e intentar 
 
 * Se reinicia el servicio de auditd, se vuelven a hacer los casos de uso para revisar si aún persiste el error y este ya no se encuentra.
 
+* Una vez solucionados los problemas dados por sealert, se siguen los pasos de instalación, nos aseguramos de que todos los paquetes requeridos fueran instalados (en nuestro caso falto *php70u-gd*). Luego se procede a agregar los datos de la base de datos de MySQL que se creó: 'opencartadmin' con su clave asociada y la base de datos llamada opencart.
+
+* Una vez finalizada la instalación basta con eliminar la carpeta *install* y Opencart será de manera correcta instalado.
+
 ## Issue 16
 Dentro de el archivo de configuración de nginx localizado en */etc/nginx/nginx.conf*, editamos los parámetros de *worker_processes* como 1 debido a que es la cantidad de CPU cores disponibles (obtenidos con el comando **grep processor /proc/cpuinfo | wc -l**) y de *worker_connections* como 1024, ya que es el limite de nuestro core (obtenido con el comando **ulimit -n**).
 
