@@ -103,3 +103,11 @@ Dentro de el archivo de configuración de nginx localizado en */etc/nginx/nginx.
 Agregamos en la sección de http la linea *server_tokens off;* para indicar que queremos deshabilitar el mostrar la versión de nginx cuando ocurra un error.
 
 Por último, dentro del archivo *nginx.conf* se encuentran las variables error_log a la cual le asignamos **/var/log/nginx/error.log warn;** y access_log con el valor **/var/log/nginx/access.log  main;** para indicar donde se guardaran los log.
+
+## Issue 14
+Primero configuramos la nueva maquina para que acepte conexiones por ssh de la maquina pública, luego instalamos ansible con el comando **yum install ansible** y configuramos el archivo hosts con el comando  **nano /etc/ansible/hosts** y agregamos:
+
+``` 
+[maquina_privada]
+privada ansible_ssh_host=10.10.15.195
+``` 
