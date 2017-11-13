@@ -238,3 +238,7 @@ bind-address    = 10.10.15.202
 # skip-networking
 
 ``` 
+Ejecutamos el siguiente comando para conectar master a slave:
+```
+GRANT REPLICATION SLAVE ON *.*  TO 'rep'@'10.10.15.195' IDENTIFIED BY 'Uh6hVtya7ytpvCHeWZ2X!';
+```
