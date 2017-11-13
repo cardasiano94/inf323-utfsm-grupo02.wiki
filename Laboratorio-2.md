@@ -220,3 +220,21 @@ privada ansible_ssh_host=10.10.15.195
 ```
 
 Para la mayoría de los tasks se utilizaron templates, estos mismos se encuentran dentro de la misma carpeta donde están los Playbooks, los cuales se encuentran en `/etc/ansible/ansible-playbooks/`
+
+
+## Issue 15
+Creamos el archivo **my.cnf** dentro del directorio */etc/my.cnf.d/* y agregamos la configuración:
+```
+[mysqld]
+user            = mysql
+pid-file        = /var/run/mysqld/mysqld.pid
+socket          = /var/run/mysqld/mysqld.sock
+port            = 3306
+basedir         = /usr
+datadir         = /var/lib/mysql
+tmpdir          = /tmp
+language        = /usr/share/mysql/English
+bind-address    = 10.10.15.202
+# skip-networking
+
+``` 
