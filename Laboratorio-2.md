@@ -242,4 +242,4 @@ Ejecutamos el siguiente comando para conectar master a slave:
 ```
 GRANT REPLICATION SLAVE ON *.*  TO 'rep'@'10.10.15.195' IDENTIFIED BY 'Uh6hVtya7ytpvCHeWZ2X!';
 ```
-Luego ejecutamos 
+Luego ejecutamos `/sbin/iptables -A INPUT -i eth0 -p tcp --destination-port 3306 -j ACCEPT` para aceptar las conexiones desde el slave y ejecutamos el comando `firewall-cmd --zone=work --add-service=mysql` para agregar al firewall la conexión por ip privada
