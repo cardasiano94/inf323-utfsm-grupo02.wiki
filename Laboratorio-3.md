@@ -20,7 +20,7 @@ Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /
             -> GROUP BY table_schema WITH ROLLUP) A;
         ```
 
-Este comando nos muestra que tenemos un total de 135 tablas para opencart, por lo que escoger la opción _menor que 1000_ es la más válida.
+    Este comando nos muestra que tenemos un total de 135 tablas para opencart, por lo que escoger la opción _menor que 1000_ es la más válida.
 
 * Otro valor que se debe definir en el Wizard es el del cache de las tablas, el cual depende de _max_connections_, teniendo que ser un múltiplo de este(Fuente: https://dev.mysql.com/doc/refman/5.7/en/table-cache.html) y de la cantidad de tablas que se han abierto en el servidor, lo cual se puede ver desde la consola de mysql con el comando `SHOW GLOBAL STATUS LIKE 'Opened_tables';`. Ejecutando este comando se puede ver que hay un total de 233 tablas que han sido abiertas, por lo que tener un cache de tablas con un valor igual al de conexiones máximas basta.
 
@@ -42,6 +42,8 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
 
 * INNODB: Toda la configuración asociada al motor de base de datos utilizado en el caso de nosotros es InnoDB. El Wizard entregó una serie de configuraciones, las cuales incluyen: 
 
-
+    - innodb_flush_method: Determina el método de pasar los datos desde algún buffer como la memoria RAM o física a la base de datos. El método que salió del Wizard es O_DIRECT, el cual es el método nativo de los sistemas Linux (realmente siendo un flag de la función open() de Linux) para abrir archivos y usa fsync() (nativo de linux) para traspasar los archivos desde el búffer a la base de datos.
+    - innodb_log_file_size: Determina el tamaño máximo de un bloque dentro del grupo de logs que se usan para la recuperación ded transacciones en caso de alguna falla, usualmente traspasados desde el búffer.
+    - 
 
 * `innodb_buffer_pool_size` es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor (Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
