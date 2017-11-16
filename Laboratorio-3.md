@@ -12,16 +12,36 @@ Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /
 
 * Otra pregunta que hace el Wizard es cuantas tablas se tendran en el servidor, para saber la cantidad, se puede ejecutar el siguiente comando dentro de la consola de MySQL:
 
-```
-mysql> SELECT IFNULL(table_schema,'Total') "Database",TableCount
-    -> FROM (SELECT COUNT(1) TableCount,table_schema
-    ->       FROM information_schema.tables
-    ->       WHERE table_schema NOT IN ('information_schema','mysql')
-    ->       GROUP BY table_schema WITH ROLLUP) A;
-```
+        ```
+        mysql> SELECT IFNULL(table_schema,'Total') "Database",TableCount
+            -> FROM (SELECT COUNT(1) TableCount,table_schema
+            -> FROM information_schema.tables
+            -> WHERE table_schema NOT IN ('information_schema','mysql')
+            -> GROUP BY table_schema WITH ROLLUP) A;
+        ```
 
 Este comando nos muestra que tenemos un total de 135 tablas para opencart, por lo que escoger la opción _menor que 1000_ es la más válida.
 
-* `innodb_buffer_pool_size` es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor (Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
+* Otro valor que se debe definir en el Wizard es el del cache de las tablas, el cual depende de _max_connections_, teniendo que ser un múltiplo de este(Fuente: https://dev.mysql.com/doc/refman/5.7/en/table-cache.html) y de la cantidad de tablas que se han abierto en el servidor, lo cual se puede ver desde la consola de mysql con el comando `SHOW GLOBAL STATUS LIKE 'Opened_tables';`. Ejecutando este comando se puede ver que hay un total de 233 tablas que han sido abiertas, por lo que tener un cache de tablas con un valor igual al de conexiones máximas basta.
 
-* `` 
+Una vez finalizado el Wizard, nos entrega un archivo de texto que representa al archivo de configuración de mysql: `/etc/my.cnf`, eso sí, el lugar apropiado para colocar toda esta configuración corresponde al archivo /etc/percona-server.conf.d/mysqld.cnf`.
+El archivo de configuración generado agregó una serie de configuraciones para distintos ámbitos:
+
+* MyISAM: Como se usa InnoDB, la configuración de 
+
+* SAFETY: Define cosas como el tamaño máximo que se  puede recibir en un paquete, máxima cantidad de errores de conexión y otras definiciones que se dieron en el wizard en la sección de seguridad, como usar SQL estricto, ignorar el host al que se conecta el usuario y la transformación de SYSDATE() a NOW().
+
+* DATA STORAGE: Donde se almacenaran los datos dentro de MySQL. Por defecto esto viene ya asignado al irectorio `/etc/lib/mysql`.
+
+* BINARY LOGGING: Define la configuración necesaria para documentar las consultas que modificaron o pudieron modificar la base de datos del servidor con el propósito principal de replicar dichos cambios a bases de datos esclavas o recuperación de datos. Algunas de las configuraciones incluyen: directorio donde se guardan las consultas, días en que expira dicho log y la cantidad de sincronizaciones que se deben hacer al disco al momento de realizar las consultas del log (Fuente: https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html).
+
+* CACHES AND LIMITS: Todas las configuraciones necesarias respecto a que se debe guardar en caché y define los límites del acceso a los recursos o la cantidad de estos que se usan. 
+Algunas características importantes que define esta sección es la cantidad de conexiones que pueden haber al servidor: _max_connections_, lo cual implica que el tener una conexión más que esta conlleve a un error de MySQL (https://dev.mysql.com/doc/refman/5.5/en/too-many-connections.html).
+Otro punto importante es el de query_cache: Este define si se guarda alguna consulta del tipo lectura (SELECT) dentro del caché, para luego entregar una respuesta inmediatamente en caso de que se vuelva a repetir la consulta. Como dicha configuración no se mencionó en el Wizard, por defecto viene desactivado dentro de la configuración, tal como se demuestra con los 2 valores: `query_cache_size = 0`y `query_cache_type = 0` (Fuente: https://dev.mysql.com/doc/refman/5.7/en/query-cache.html).
+El resto de configuraciones incluyen el tamaño máximo de las tablas temporales y de heap, tamaño del caché de threads (procesos que manejan las conexiones al servidor), límite de archivos abiertos a la vez, entre otros.
+
+* INNODB: Toda la configuración asociada al motor de base de datos utilizado en el caso de nosotros es InnoDB. El Wizard entregó una serie de configuraciones, las cuales incluyen: 
+
+
+
+* `innodb_buffer_pool_size` es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor (Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
