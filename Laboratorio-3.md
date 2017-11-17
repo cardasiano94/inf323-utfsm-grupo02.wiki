@@ -64,10 +64,8 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
     - skip-slave-start: Define si los threads se inicializan una vez inicia el servidor, la configuración que se generó indica que estos no se iniciarán hasta que haya una replicación.
     - relay-log: Indica el nombre de donde se pondrá el log que indica los cambios hechos a la base de datos. Por defecto se tendrá en el archivo `/var/lib/mysql/backup/relay-bin`
     - slave-net-timeout: Segundos totales que hay para manetener la conexión entre el servidor maestro y esclavo, una vez pasado este tiempo se considera que la conexión esta rota y se intentará reconectar. En la configuración se dió un límite de 1 minuto.
-    - sync-master-info: 
     - sync-relay-log: Indica la cantidad de eventos que toma para que se sincronice el relay log con el disco.
-    - sync-relay-log-info: 
 
     (Fuente: https://dev.mysql.com/doc/refman/5.7/en/replication-options-slave.html#option_mysqld_relay-log)
 
-* Además de estos valores dentro del segmento de replicación, no hay otros que sean distintos respecto a la configuración del servidor maestro.
+* Además de estos valores dentro del segmento de replicación, no hay otros que sean distintos respecto a la configuración del servidor maestro. En base a esto se puede decir que la definición de las variables que se piden serán las mismas que para la configuración maestro.
