@@ -8,6 +8,18 @@ Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /
 
 Copiamos el archivo **my.cnf** localizado en **/etc/my.cnf.d/** desde master a slave con el comando `rsync -avpP -e ssh /etc/my.cnf.d/my.cnf  10.10.15.195:/etc/my.cnf.d/my.cnf` y editamos el server_id desde 1 a 2.
 
+Utilizando el siguiente comando asignamos el master 
+``
+CHANGE MASTER TO MASTER_HOST='10.10.15.202',
+    -> MASTER_USER='rep',
+    -> MASTER_PASSWORD='Uh6hVtya7ytpvCHeWZ2X!', 
+    -> MASTER_LOG_FILE='mysql-bin.000018',
+    -> MASTER_LOG_POS=154;
+``
+
+Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea **log-bin=/var/lib/mysql/log-bin.log** y luego el mysql se ejecuto el comando `SHOW MASTER STATUS \G`.
+
+
 ## Issue 18
 
 * Durante la ejecución del wizard, se encuentran una serie de preguntas a responder, algunas de estas incluyen la cantidad de cores dentro del procesador, la cantidad de memoria RAM, si el servidor se ejecuta en un entorno virtual y la versión de MySQL. Para ver estos casos se realizan los siguientes comandos: `cat /proc/cpuinfo` para ver la información del procesador, `cat /proc/meminfo` para ver la información de la memoria RAM,  `virt-what` para ver el entorno virtual en que se monto el sistema operativo del servidor y `mysqld -V` para ver la versión de MySQL.
