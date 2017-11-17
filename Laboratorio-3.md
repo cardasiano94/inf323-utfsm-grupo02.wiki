@@ -9,19 +9,19 @@ Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /
 Copiamos el archivo **my.cnf** localizado en **/etc/my.cnf.d/** desde master a slave con el comando `rsync -avpP -e ssh /etc/my.cnf.d/my.cnf  10.10.15.195:/etc/my.cnf.d/my.cnf` y editamos el server_id desde 1 a 2.
 
 Utilizando el siguiente comando asignamos el master 
-``
+```
 CHANGE MASTER TO MASTER_HOST='10.10.15.202',
     -> MASTER_USER='rep',
     -> MASTER_PASSWORD='Uh6hVtya7ytpvCHeWZ2X!', 
     -> MASTER_LOG_FILE='mysql-bin.000018',
     -> MASTER_LOG_POS=154;
-``
+```
 
 Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea **log-bin=/var/lib/mysql/log-bin.log** y luego el mysql se ejecuto el comando `SHOW MASTER STATUS \G`.
 
 Luego iniciamos el slave con `START SLAVE` en la consola mysql de slave.
 Por último para verificar que todo este en orden utilizamos el comando `SHOW SLAVE STATUS \G` lo que nos entrega:
-``
+```
 Slave_IO_State: Waiting for master to send event
                   Master_Host: 10.10.15.202
                   Master_User: rep
@@ -36,7 +36,7 @@ Slave_IO_State: Waiting for master to send event
                   Slave_SQL_Running: Yes
                   ...
                   Seconds_Behind_Master: 0
-``
+```
 
 ## Issue 18
 
