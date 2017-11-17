@@ -53,7 +53,7 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
 
 * LOGGING: Definición del lugar donde se encontrarán los archivos de log para errores de la base de datos. Se puede definir la dirección donde se encontrarán los errores documentados, si se separarán los errores debido a consultas lentas y donde se encontrarán estas.
 
-## Issue 19
+** Issue 19
 
 * La realización del wizard es bastante similar a la del issue anterior, sólo que hay que marcar la casilla que indica que el servidor será una réplica del servidor maestro, esto conlleva a la inclusión de más opciones de configuración para la replicación de datos.
 
@@ -67,5 +67,7 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
     - sync-master-info: 
     - sync-relay-log: Indica la cantidad de eventos que toma para que se sincronice el relay log con el disco.
     - sync-relay-log-info: 
+
+    (Fuente: https://dev.mysql.com/doc/refman/5.7/en/replication-options-slave.html#option_mysqld_relay-log)
 
 * Además de estos valores dentro del segmento de replicación, no hay otros que sean distintos respecto a la configuración del servidor maestro.
