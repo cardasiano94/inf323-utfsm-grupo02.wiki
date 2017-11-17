@@ -6,38 +6,6 @@ Con el comando `innobackupex --user=root --password=Bol@1234 \--apply-log /etc/b
 
 Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /etc/backup/2017-11-15_16-05-35/ 10.10.15.195:/var/lib/mysql/backup/`, y se le dan permisos en slave a mysql para la carpeta backup `chown -R mysql:mysql /var/lib/mysql/backup/`
 
-Copiamos el archivo **my.cnf** localizado en **/etc/my.cnf.d/** desde master a slave con el comando `rsync -avpP -e ssh /etc/my.cnf.d/my.cnf  10.10.15.195:/etc/my.cnf.d/my.cnf` y editamos el server_id desde 1 a 2.
-
-Utilizando el siguiente comando asignamos el master 
-```
-CHANGE MASTER TO MASTER_HOST='10.10.15.202',
-    -> MASTER_USER='rep',
-    -> MASTER_PASSWORD='Uh6hVtya7ytpvCHeWZ2X!', 
-    -> MASTER_LOG_FILE='mysql-bin.000018',
-    -> MASTER_LOG_POS=154;
-```
-
-Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea **log-bin=/var/lib/mysql/log-bin.log** y luego el mysql se ejecuto el comando `SHOW MASTER STATUS \G`.
-
-Luego iniciamos el slave con `START SLAVE` en la consola mysql de slave.
-Por último para verificar que todo este en orden utilizamos el comando `SHOW SLAVE STATUS \G` lo que nos entrega:
-```
-Slave_IO_State: Waiting for master to send event
-                  Master_Host: 10.10.15.202
-                  Master_User: rep
-                  Master_Port: 3306
-                  Connect_Retry: 60
-                  Master_Log_File: mysql-bin.000018
-                  Read_Master_Log_Pos: 154
-                  Relay_Log_File: ip195-relay-bin.000002
-                  Relay_Log_Pos: 320
-                  Relay_Master_Log_File: mysql-bin.000018
-                  Slave_IO_Running: Yes
-                  Slave_SQL_Running: Yes
-                  ...
-                  Seconds_Behind_Master: 0
-```
-
 ## Issue 18
 
 * Durante la ejecución del wizard, se encuentran una serie de preguntas a responder, algunas de estas incluyen la cantidad de cores dentro del procesador, la cantidad de memoria RAM, si el servidor se ejecuta en un entorno virtual y la versión de MySQL. Para ver estos casos se realizan los siguientes comandos: `cat /proc/cpuinfo` para ver la información del procesador, `cat /proc/meminfo` para ver la información de la memoria RAM,  `virt-what` para ver el entorno virtual en que se monto el sistema operativo del servidor y `mysqld -V` para ver la versión de MySQL.
@@ -63,7 +31,7 @@ El archivo de configuración generado agregó una serie de configuraciones para 
 
 * SAFETY: Define cosas como el tamaño máximo que se  puede recibir en un paquete, máxima cantidad de errores de conexión y otras definiciones que se dieron en el wizard en la sección de seguridad, como usar SQL estricto, ignorar el host al que se conecta el usuario y la transformación de SYSDATE() a NOW().
 
-* DATA STORAGE: Donde se almacenaran los datos dentro de MySQL. Por defecto esto viene ya asignado al irectorio `/etc/lib/mysql`.
+* DATA STORAGE: Donde se almacenaran los datos dentro de MySQL. Por defecto esto viene ya asignado al directorio `/etc/lib/mysql`.
 
 * BINARY LOGGING: Define la configuración necesaria para documentar las consultas que modificaron o pudieron modificar la base de datos del servidor con el propósito principal de replicar dichos cambios a bases de datos esclavas o recuperación de datos. Algunas de las configuraciones incluyen: directorio donde se guardan las consultas, días en que expira dicho log y la cantidad de sincronizaciones que se deben hacer al disco al momento de realizar las consultas del log (Fuente: https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html).
 
@@ -75,7 +43,12 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
 * INNODB: Toda la configuración asociada al motor de base de datos utilizado en el caso de nosotros es InnoDB. El Wizard entregó una serie de configuraciones, las cuales incluyen: 
 
     - innodb_flush_method: Determina el método de pasar los datos desde algún buffer como la memoria RAM o física a la base de datos. El método que salió del Wizard es O_DIRECT, el cual es el método nativo de los sistemas Linux (realmente siendo un flag de la función open() de Linux) para abrir archivos y usa fsync() (nativo de linux) para traspasar los archivos desde el búffer a la base de datos.
-    - innodb_log_file_size: Determina el tamaño máximo de un bloque dentro del grupo de logs que se usan para la recuperación ded transacciones en caso de alguna falla, usualmente traspasados desde el búffer.
-    - 
+    - innodb_log_file_size: Determina el tamaño máximo de un bloque dentro del grupo de logs que se usan para la recuperación de transacciones en caso de alguna falla, usualmente traspasados desde el búffer. 
+    - innodb_file_per_table: Habilita la opción de almacenar las tablas en su propio archivo .idb, lo cuál permite mayor rendimiento al momento de hacer operaciones como `DROP TABLE` o `TRUNCATE TABLE`.
+    - innodb_flush_log_at_trx_commit: Indicador que controla el equilibrio entre fortalecer las característica de una buena base de datos (ACID) y mejor rendimiento. Un indicador de 0 implica una transferencia del búffer al disco por cada transacción, un indicador de 1 implica una transferecia del búffer al disco por segundo y un indicador de 2 implica escritura del búffer al log file por transacción y transferencia del log file al disco duro por segundo.
+    - innodb_buffer_pool_size: es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor
+    - innodb_log_buffer_size: Determina el tamaño del búffer que escribe en el log file que a su vez escribe en el disco los cambios a la base de datos.
 
-* `innodb_buffer_pool_size` es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor (Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
+(Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
+
+* LOGGING: Definición del lugar donde se encontrarán los archivos de log para errores de la base de datos. Se puede definir la dirección donde se encontrarán los errores documentados, si se separarán los errores debido a consultas lentas y donde se encontrarán estas.
