@@ -49,6 +49,6 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
     - innodb_buffer_pool_size: es un valor que indica la cantidad de memoria que será destinada al cache e índices de la base de datos. Este valor es usualmente calculado en base a la cantidad de memoria que no será utilizado dentro del servidor
     - innodb_log_buffer_size: Determina el tamaño del búffer que escribe en el log file que a su vez escribe en el disco los cambios a la base de datos.
 
-(Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size).
+(Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html, https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit).
 
 * LOGGING: Definición del lugar donde se encontrarán los archivos de log para errores de la base de datos. Se puede definir la dirección donde se encontrarán los errores documentados, si se separarán los errores debido a consultas lentas y donde se encontrarán estas.
