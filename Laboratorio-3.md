@@ -52,3 +52,20 @@ El resto de configuraciones incluyen el tamaño máximo de las tablas temporales
 (Fuente: https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html, https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit).
 
 * LOGGING: Definición del lugar donde se encontrarán los archivos de log para errores de la base de datos. Se puede definir la dirección donde se encontrarán los errores documentados, si se separarán los errores debido a consultas lentas y donde se encontrarán estas.
+
+** Issue 19
+
+* La realización del wizard es bastante similar a la del issue anterior, sólo que hay que marcar la casilla que indica que el servidor será una réplica del servidor maestro, esto conlleva a la inclusión de más opciones de configuración para la replicación de datos.
+
+* Una vez finalizado el wizard, se genera un archivo. De la misma forma que el issue anterior, este debe ir dentro del directorio `/etc/percona-server.conf.d/mysqld.cnf`.
+
+* Las diferencias más notorias que se encuentran dentro del archivo de configuración es la aparición de un nuevo segmento que agrupa las configuraciones de replicación. Dentro de dicho segmento se encuentran los siguientes valores:
+ 
+    - skip-slave-start: Define si los threads se inicializan una vez inicia el servidor, la configuración que se generó indica que estos no se iniciarán hasta que haya una replicación.
+    - relay-log: Indica el nombre de donde se pondrá el log que indica los cambios hechos a la base de datos. Por defecto se tendrá en el archivo `/var/lib/mysql/backup/relay-bin`
+    - slave-net-timeout: Segundos totales que hay para manetener la conexión entre el servidor maestro y esclavo, una vez pasado este tiempo se considera que la conexión esta rota y se intentará reconectar. En la configuración se dió un límite de 1 minuto.
+    - sync-master-info: 
+    - sync-relay-log: Indica la cantidad de eventos que toma para que se sincronice el relay log con el disco.
+    - sync-relay-log-info: 
+
+* Además de estos valores dentro del segmento de replicación, no hay otros que sean distintos respecto a la configuración del servidor maestro.
