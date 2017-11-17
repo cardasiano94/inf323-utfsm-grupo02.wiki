@@ -19,6 +19,24 @@ CHANGE MASTER TO MASTER_HOST='10.10.15.202',
 
 Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea **log-bin=/var/lib/mysql/log-bin.log** y luego el mysql se ejecuto el comando `SHOW MASTER STATUS \G`.
 
+Luego iniciamos el slave con `START SLAVE` en la consola mysql de slave.
+Por último para verificar que todo este en orden utilizamos el comando `SHOW SLAVE STATUS \G` lo que nos entrega:
+``
+Slave_IO_State: Waiting for master to send event
+                  Master_Host: 10.10.15.202
+                  Master_User: rep
+                  Master_Port: 3306
+                  Connect_Retry: 60
+                  Master_Log_File: mysql-bin.000018
+                  Read_Master_Log_Pos: 154
+                  Relay_Log_File: ip195-relay-bin.000002
+                  Relay_Log_Pos: 320
+                  Relay_Master_Log_File: mysql-bin.000018
+                  Slave_IO_Running: Yes
+                  Slave_SQL_Running: Yes
+                  ...
+                  Seconds_Behind_Master: 0
+``
 
 ## Issue 18
 
