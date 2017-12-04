@@ -20,3 +20,5 @@ Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker
 }
 ```
 Reiniciamos el servicio y ejecutamos el comando ``docker info`` para verificar que todo este en orden
+
+## Issue 22
