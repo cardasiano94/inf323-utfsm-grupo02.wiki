@@ -12,4 +12,11 @@ yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce
 * se prueba que todo funcione correctamente 
 ```docker run hello-world```
 
-Para configurar el Storage Driver de Docker se buscan los recomendados para nuestra distribución y tipo de Docker (CentOS y Docker CE), por lo que se elige **devicemapper**
+Para configurar el Storage Driver de Docker se buscan los recomendados para nuestra distribución y tipo de Docker (CentOS y Docker CE), por lo que se elige **devicemapper**.
+Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker* y se agrega el campo:
+```
+{
+  "storage-driver": "devicemapper"
+}
+```
+Reiniciamos el servicio y ejecutamos el comando ``docker info`` para verificar que todo este en orden
