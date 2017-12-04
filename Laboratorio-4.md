@@ -57,6 +57,7 @@ server {
                   proxy_set_header X-NginX-Proxy true;
                   proxy_set_header X-Ssl on;
                   proxy_pass http://127.0.0.1:8080;
+                  proxy_redirect http://127.0.0.1:8080 http://jenkins.grupo02.mosorio.me;
         }
 }
 ```
