@@ -60,3 +60,9 @@ server {
         }
 }
 ```
+
+Agregamos el archivo a `sites-enabled`:
+```
+ln /etc/nginx/sites-available/jenkins.conf /etc/nginx/sites-enabled/jenkins.conf
+```
+Y por último reiniciamos nginx con `systemctl restart nginx`.
