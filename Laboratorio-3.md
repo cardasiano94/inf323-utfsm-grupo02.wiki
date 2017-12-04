@@ -6,9 +6,35 @@ Con el comando `innobackupex --user=root --password=Bol@1234 \--apply-log /etc/b
 
 Copiamos el backup de Master a Slave utilizando el comando `rsync -avpP -e ssh /etc/backup/2017-11-15_16-05-35/ 10.10.15.195:/var/lib/mysql/backup/`, y se le dan permisos en slave a mysql para la carpeta backup `chown -R mysql:mysql /var/lib/mysql/backup/`
 
-Luego configuramos al master con el comando:
+
+Copiamos el archivo my.cnf localizado en /etc/my.cnf.d/ desde master a slave con el comando rsync -avpP -e ssh /etc/my.cnf.d/my.cnf 10.10.15.195:/etc/my.cnf.d/my.cnf y editamos el server_id desde 1 a 2.
 ```
-GRANT REPLICATION SLAVE ON *.*  TO rep@10.10.15.195 IDENTIFIED BY 'Bol@1234';
+Utilizando el siguiente comando asignamos el master
+CHANGE MASTER TO MASTER_HOST='10.10.15.202',
+    -> MASTER_USER='rep',
+    -> MASTER_PASSWORD='Uh6hVtya7ytpvCHeWZ2X!', 
+    -> MASTER_LOG_FILE='mysql-bin.000018',
+    -> MASTER_LOG_POS=154;
+``
+
+Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea log-bin=/var/lib/mysql/log-bin.log y luego el mysql se ejecuto el comando SHOW MASTER STATUS \G.
+
+Luego iniciamos el slave con START SLAVE en la consola mysql de slave. Por último para verificar que todo este en orden utilizamos el comando SHOW SLAVE STATUS \G lo que nos entrega:
+```
+Slave_IO_State: Waiting for master to send event
+                  Master_Host: 10.10.15.202
+                  Master_User: rep
+                  Master_Port: 3306
+                  Connect_Retry: 60
+                  Master_Log_File: mysql-bin.000018
+                  Read_Master_Log_Pos: 154
+                  Relay_Log_File: ip195-relay-bin.000002
+                  Relay_Log_Pos: 320
+                  Relay_Master_Log_File: mysql-bin.000018
+                  Slave_IO_Running: Yes
+                  Slave_SQL_Running: Yes
+                  ...
+                  Seconds_Behind_Master: 0
 ```
 
 ## Issue 18
