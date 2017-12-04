@@ -29,3 +29,4 @@ docker run -d -u root --name jenkins \
     -v /root/jenkins:/var/jenkins_home \
     jenkins:1.651.1-alpine
 ```
+Luego cambiamos el valor de `Execstart`
