@@ -40,6 +40,11 @@ Luego editamos la configuración del firewall para permitir las conexiones desde
 firewall-cmd --zone=public --add-port=2376/tcp --permanent
 ```
 
+Ahora en el dashboard de Jenkins procedemos a instalar **Docker Plugin**:
+* Ingresamos a la sección *Administrar Jenkins*
+* Ingresamos a la sección *Administrar Plugins*
+* Buscamos `Docker Plugin` e instalamos sin reiniciar.
+
 ## Issue 26
 Debemos crear un serverblock para Jenkins. 
 Creamos `jenkins.conf`en el directorio `/etc/nginx/sites-available/` con lo siguinte:
