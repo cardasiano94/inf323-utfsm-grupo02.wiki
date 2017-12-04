@@ -29,4 +29,7 @@ docker run -d -u root --name jenkins \
     -v /root/jenkins:/var/jenkins_home \
     jenkins:1.651.1-alpine
 ```
-Luego cambiamos el valor de `Execstart`
+Luego cambiamos en la ruta `/usr/lib/systemd/system` el archivo `doker.service` el valor de `ExecStart` y lo dejamos:
+```
+ExecStart = /usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock
+```
