@@ -15,7 +15,7 @@ CHANGE MASTER TO MASTER_HOST='10.10.15.202',
     -> MASTER_PASSWORD='Uh6hVtya7ytpvCHeWZ2X!', 
     -> MASTER_LOG_FILE='mysql-bin.000018',
     -> MASTER_LOG_POS=154;
-``
+```
 
 Para obtener los valores MASTER_LOG_FILE y MASTER_LOG_POS, en master se agrego al archivo my.cnf la linea log-bin=/var/lib/mysql/log-bin.log y luego el mysql se ejecuto el comando SHOW MASTER STATUS \G.
 
