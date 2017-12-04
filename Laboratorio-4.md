@@ -34,3 +34,8 @@ Luego cambiamos en la ruta `/usr/lib/systemd/system` el archivo `doker.service` 
 ExecStart = /usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock
 ```
 Y ejecutamos los comandos `systemctl daemon-reload` y `systemctl restart docker.service` para que los cambios surtan efecto.
+
+Luego editamos la configuración del firewall para permitir las conexiones desde afuera:
+```
+firewall-cmd --zone=public --add-port=2376/tcp --permanent
+```
