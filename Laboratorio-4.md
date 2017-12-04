@@ -1,13 +1,15 @@
 ## Issue 21
-Primero agregamos el repo para poder instalar docker con el comando: 
+Primero se agrega el repo para poder instalar docker con el comando: 
 ```
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 ```
-* luego instalamos docker: 
+* luego se instala docker: 
 ```yum install docker-ce```
 
-* iniciamos el servicio 
+* se inicia el servicio 
 ```systemctl start docker``` 
 
-* probamos que todo funcione correctamente 
+* se prueba que todo funcione correctamente 
 ```docker run hello-world```
+
+Para configurar el Storage Driver de Docker se buscan los recomendados para nuestra distribución y tipo de Docker (CentOS y Docker CE), por lo que se elige **devicemapper**
