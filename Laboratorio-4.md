@@ -1,4 +1,4 @@
-## Issue 21
+## Issue 23
 Primero se agrega el repo para poder instalar docker con el comando: 
 ```
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
@@ -21,7 +21,7 @@ Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker
 ```
 Reiniciamos el servicio y ejecutamos el comando ``docker info`` para verificar que todo este en orden
 
-## Issue 22
+## Issue 24
 Para ejecutar el docker con jenkins utilizamos el comando:
 ```
 docker run -d -u root --name jenkins \
