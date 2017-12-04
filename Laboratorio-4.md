@@ -22,3 +22,10 @@ Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker
 Reiniciamos el servicio y ejecutamos el comando ``docker info`` para verificar que todo este en orden
 
 ## Issue 22
+Para ejecutar el docker con jenkins utilizamos el comando:
+```
+docker run -d -u root --name jenkins \
+    -p 8080:8080 -p 50000:50000 \
+    -v /root/jenkins:/var/jenkins_home \
+    jenkins:1.651.1-alpine
+```
