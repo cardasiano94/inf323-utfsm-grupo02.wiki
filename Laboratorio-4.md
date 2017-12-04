@@ -48,7 +48,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name jenkins.grupo04.mosorio.me ;
+    server_name jenkins.grupo02.mosorio.me ;
 
     location / {
                 proxy_set_header X-Real-IP $remote_addr;
