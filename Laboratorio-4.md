@@ -52,6 +52,12 @@ Luego agregamos una nueva nube:
 * De nombre le asignamos **docker-agent** y colocamos como URL `tcp://204.87.169.120:2376`.
 * Colocamos probar conexión y nos retorna la versión de docker.
 * Aplicamos los cambios y guardamos.
+
+Ahora configuraremos la imágen:
+* Desde el menú de Images seleccionamos `Docker Template`.
+* 
+
+
 ## Issue 26
 Debemos crear un serverblock para Jenkins. 
 Creamos `jenkins.conf`en el directorio `/etc/nginx/sites-available/` con lo siguinte:
