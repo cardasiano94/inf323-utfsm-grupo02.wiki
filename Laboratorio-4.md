@@ -45,6 +45,13 @@ Ahora en el dashboard de Jenkins procedemos a instalar **Docker Plugin**:
 * Ingresamos a la sección *Administrar Plugins*
 * Buscamos `Docker Plugin` e instalamos sin reiniciar.
 
+Luego agregamos una nueva nube:
+* Ingresamos a la sección *Administrar Jenkins*
+* Ingresamos a la sección *Configurar Sistema*
+* En el menu desplegable que dice *Agregar una nueva nube* seleccionamos *Docker*
+* De nombre le asignamos **docker-agent** y colocamos como URL `tcp://204.87.169.120:2376`.
+* Colocamos probar conexión y nos retorna la versión de docker.
+* Aplicamos los cambios y guardamos.
 ## Issue 26
 Debemos crear un serverblock para Jenkins. 
 Creamos `jenkins.conf`en el directorio `/etc/nginx/sites-available/` con lo siguinte:
