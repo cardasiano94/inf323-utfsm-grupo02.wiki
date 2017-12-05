@@ -57,7 +57,7 @@ Ahora configuraremos la imagen:
 * Desde el menú de Images seleccionamos `Docker Template`.
 * Elegimos la imagen como `benhall/dind-jenkins-agent`
 * Agregamos como label `docker-agent`.
-* Nos vamos a la sección de credenciales y agregamos credenciales. Seleccionamos `Username with password` y ocupamos ** jenkins** como username y password.
+* Nos vamos a la sección de credenciales y agregamos credenciales. Seleccionamos `Username with password` y ocupamos **jenkins** como username y password.
 * Por último nos vamos a *Container Settings* y colocamos en el campo de *Volumes* el valor `/var/run/docker.sock:/var/run/docker.sock`
 * Guardar
 
