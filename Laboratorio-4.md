@@ -1,4 +1,5 @@
-## Issue 23
+## Issue 21
+
 Primero se agrega el repo para poder instalar docker con el comando: 
 ```
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
@@ -12,7 +13,7 @@ yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce
 * se prueba que todo funcione correctamente 
 ```docker run hello-world```
 
-Para configurar el Storage Driver de Docker se buscan los recomendados para nuestra distribución y tipo de Docker (CentOS y Docker CE), por lo que se elige **devicemapper**.
+Para configurar el Storage Driver de Docker se buscan los recomendados para nuestra distribución y tipo de Docker (CentOS y Docker CE); se escogió la edición Docker CE principalmente debido a que se trata de un contexto experimental, por lo que la edición de comunidad calza mejor. Dentro del sistema operativo y la edición se tienen 2 opciones: **devicemapper** y **vfs**. Se eligió **devicemapper** debido a que **vfs** ofrece mejor manejo de espacio del disco a cambio de una baja en rendimiento, lo cual no resulta favorable en el contexto actual.
 Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker* y se agrega el campo:
 ```
 {
@@ -21,7 +22,7 @@ Para configurarlo se crea el archivo *daemon.json* en el directorio */etc/docker
 ```
 Reiniciamos el servicio y ejecutamos el comando ``docker info`` para verificar que todo este en orden
 
-## Issue 24
+## Issue 22
 Para ejecutar el docker con jenkins utilizamos el comando:
 ```
 docker run -d -u root --name jenkins \
