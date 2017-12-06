@@ -62,9 +62,97 @@ Ahora configuraremos la imagen:
 * Por último nos vamos a *Container Settings* y colocamos en el campo de *Volumes* el valor `/var/run/docker.sock:/var/run/docker.sock`
 * Guardar
 
+## Issue 23
+
+### Creando el repositorio con el proyecto de Django y su Dockerfile
+
+* Para tener un proyecto en django, se decidió realizar una búsqueda en google de uno para ahorrarse la instalación de django. La búsqueda llevó al repositorio: https://github.com/codingforentrepreneurs/CFE-Blank-Project, del cuál se extrajo el proyecto.
+
+* Para poder crear un archivo de Docker para Django, se crea un archivo de texto llamado Dockerfile siguiendo la documentación, por lo que dentro del archivo queda el siguiente contenido:
+
+'''
+FROM python:3.5-alpine
+
+# Copy in your requirements file
+ADD requirements.txt /requirements.txt
+
+# OR, if you’re using a directory for your requirements, copy everything (comment out the above and uncomment this if so):
+# ADD requirements /requirements
+
+# Install build deps, then run `pip install`, then remove unneeded build deps all in a single step. Correct the path to your production requirements file, if needed.
+RUN set -ex \
+    && apk add --no-cache --virtual .build-deps \
+            gcc \
+            make \
+            libc-dev \
+            musl-dev \
+            linux-headers \
+            pcre-dev \
+            postgresql-dev \
+            jpeg-dev \
+    && pyvenv /venv \
+    && /venv/bin/pip install -U pip \
+    && LIBRARY_PATH=/lib:/usr/lib /bin/sh -c "/venv/bin/pip install --no-cache-dir -r /requirements.txt" \
+    && runDeps="$( \
+            scanelf --needed --nobanner --recursive /venv \
+                    | awk '{ gsub(/,/, "\nso:", $2); print "so:" $2 }' \
+                    | sort -u \
+                    | xargs -r apk info --installed \
+                    | sort -u \
+    )" \
+    && apk add --virtual .python-rundeps $runDeps \
+    && apk del .build-deps
+
+# Copy your application code to the container (make sure you create a .dockerignore file if any large files or directories should be excluded)
+RUN mkdir /code/
+WORKDIR /code/
+ADD . /code/
+
+# uWSGI will listen on this port
+EXPOSE 8000
+
+# Add any custom, static environment variables needed by Django or your settings file here:
+ENV DJANGO_SETTINGS_MODULE=inf323-utfsm-grupo02.settings.deploy
+
+# uWSGI configuration (customize as needed):
+ENV UWSGI_VIRTUALENV=/venv UWSGI_WSGI_FILE=my_project/wsgi.py UWSGI_HTTP=:8000 UWSGI_MASTER=1 UWSGI_WORKERS=2 UWSGI_THREADS=8 UWSGI_UID=1000 UWSGI_GID=2000 UWSGI_LAZY_APPS=1 UWSGI_WSGI_ENV_BEHAVIOR=holy
+
+# Call collectstatic (customize the following line with the minimal environment variables needed for manage.py to run):
+RUN DATABASE_URL=none /venv/bin/python manage.py collectstatic --noinput
+
+# Start uWSGI
+CMD ["/venv/bin/uwsgi", "--http-auto-chunked", "--http-keepalive"]
+'''
+
+    Se guarda este archivo y se sube al repositorio.
+
+### Configurando DockerHub
+
+* El siguiente paso es crear el auto-build en DockerHub. Para eso se crea una cuenta en dicha página.
+
+* Luego se asocia el repositorio donde se tienen el proyecto en django y el Dockerfile a la cuenta y se crea un nuevo auto-build.
+
+* Este autobuild se llamará inf323-utfsm-grupo02 y se escoge visión pública siguiendo la documentación, luego, aquí se automatizará todo el proceso de ejecución del Dockerfile.
+
+### Configurando Jenkins
+
+* Se debe realizar una nueva tarea, la cual se decidió llamar django-jenkins.
+
+* Siguiendo los pasos del tutorial de katacoda, se asigna como label a docker-agent.
+
+* Se referencia al código fuente a través de Git, poniendo la URL: https://github.com/cardasiano94/inf323-utfsm-grupo02/ y las credenciales correspondientes para obtener permisos de pull y push.
+
+* De la misma forma que dice el tutorial, se agregan los comandos de ejecución, los cuales son:
+
+'''
+docker build -t grupo02docker/inf323-utfsm-grupo02:${BUILD_NUMBER} .
+docker tag grupo02docker/inf323-utfsm-grupo02:${BUILD_NUMBER} grupo02docker/inf323-utfsm-grupo02:latest
+docker images
+'''
 
 
-## Issue 25
+
+## Issue 26
 Debemos crear un serverblock para Jenkins. 
 Creamos `jenkins.conf`en el directorio `/etc/nginx/sites-available/` con lo siguinte:
 ```
@@ -91,23 +179,3 @@ Agregamos el archivo a `sites-enabled`:
 ln /etc/nginx/sites-available/jenkins.conf /etc/nginx/sites-enabled/jenkins.conf
 ```
 Y por último reiniciamos nginx con `systemctl restart nginx`.
-
-## Issue 24
-Primero se confira el proxy para django con uwsgi:
-* creamos el archivo `django_uwsgi.conf`en el directorio `/etc/nginx/sites-available` con lo siguiente:
-```
-upstream django{
-    server 127.0.0.1:8000;
-}
-
-server{
-    listen 80;
-    listen [::]:80;
-    server_name django.grupo02.mosorio.me;
-    location / {
-        proxy_pass http://django/;
-        include /etc/nginx/uwsgi_params;
-    }
-}
-```
-* Luego hacemos `ln /etc/nginx/sites-available/django_uwsgi.conf /etc/nginx/sites-enabled/django_uwsgi.conf` y reiniciamos el servicio `systemctl restart nginx`.
