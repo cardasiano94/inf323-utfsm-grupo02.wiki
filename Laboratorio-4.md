@@ -64,7 +64,7 @@ Ahora configuraremos la imagen:
 
 
 
-## Issue 26
+## Issue 25
 Debemos crear un serverblock para Jenkins. 
 Creamos `jenkins.conf`en el directorio `/etc/nginx/sites-available/` con lo siguinte:
 ```
