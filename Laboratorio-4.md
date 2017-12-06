@@ -91,3 +91,23 @@ Agregamos el archivo a `sites-enabled`:
 ln /etc/nginx/sites-available/jenkins.conf /etc/nginx/sites-enabled/jenkins.conf
 ```
 Y por último reiniciamos nginx con `systemctl restart nginx`.
+
+## Issue 24
+Primero se confira el proxy para django con uwsgi:
+* creamos el archivo `django_uwsgi.conf`en el directorio `/etc/nginx/sites-available` con lo siguiente:
+```
+upstream django{
+    server 127.0.0.1:8000;
+}
+
+server{
+    listen 80;
+    listen [::]:80;
+    server_name django.grupo02.mosorio.me;
+    location / {
+        proxy_pass http://django/;
+        include /etc/nginx/uwsgi_params;
+    }
+}
+```
+* Luego hacemos `ln /etc/nginx/sites-available/django_uwsgi.conf /etc/nginx/sites-enabled/django_uwsgi.conf` y reiniciamos el servicio `systemctl restart nginx`.
