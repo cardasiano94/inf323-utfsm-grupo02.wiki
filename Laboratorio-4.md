@@ -70,7 +70,7 @@ Ahora configuraremos la imagen:
 
 * Para poder crear un archivo de Docker para Django, se crea un archivo de texto llamado Dockerfile siguiendo la documentación, por lo que dentro del archivo queda el siguiente contenido:
 
-'''
+```
 FROM python:3.5-alpine
 
 # Copy in your requirements file
@@ -122,7 +122,7 @@ RUN DATABASE_URL=none /venv/bin/python manage.py collectstatic --noinput
 
 # Start uWSGI
 CMD ["/venv/bin/uwsgi", "--http-auto-chunked", "--http-keepalive"]
-'''
+```
 
     Se guarda este archivo y se sube al repositorio.
 
@@ -144,11 +144,11 @@ CMD ["/venv/bin/uwsgi", "--http-auto-chunked", "--http-keepalive"]
 
 * De la misma forma que dice el tutorial, se agregan los comandos de ejecución, los cuales son:
 
-'''
+```
 docker build -t grupo02docker/inf323-utfsm-grupo02:${BUILD_NUMBER} .
 docker tag grupo02docker/inf323-utfsm-grupo02:${BUILD_NUMBER} grupo02docker/inf323-utfsm-grupo02:latest
 docker images
-'''
+```
 
 
 
