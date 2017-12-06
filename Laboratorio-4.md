@@ -50,7 +50,7 @@ Luego agregamos una nueva nube:
 * Ingresamos a la sección *Administrar Jenkins*
 * Ingresamos a la sección *Configurar Sistema*
 * En el menu desplegable que dice *Agregar una nueva nube* seleccionamos *Docker*
-* De nombre le asignamos **docker-agent** y colocamos como URL `tcp://204.87.169.120:2376`.
+* De nombre le asignamos **docker-agent** y colocamos como URL `tcp://172.17.0.1:2376`.
 * Colocamos probar conexión y nos retorna la versión de docker.
 * Aplicamos los cambios y guardamos.
 
