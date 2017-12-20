@@ -135,5 +135,8 @@ La diferencia es debido a que dentro de la máquina esclava no se necesita el co
 El método round-robin es uno de los métodos más simples de balanceo de carga, éste lleva las request de los clientes a cada servidor en turno en la lista de servidores en el grupo (una vez llegue al último vuelve a partir por el primero).
 
 #### Least Connections
+El método de balanceo de carga Least Connections es el método por defecto, ya que, en el mayor de los casos entrega el mejor rendimiento. Este método se encarga de seleccionar el servicio con la menor cantidad de conexiones activas. Considera las conexiones en espera como pertenecientes al servicio, de esta manera, no se abren nuevas conexiones para esos servicios.
+
 #### Hash
+
 #### IP Hash 
