@@ -1,5 +1,18 @@
 ## Issue 28
-Primero que nada se configura el archivo ``requirements.txt``
+Primero que nada se configura el archivo ``requirements.txt`` dejandolo con los valores:
+```
+Django==1.11.4
+django-crispy-forms==1.6.1
+gunicorn==19.7.1
+olefile==0.44
+Pillow==4.2.1
+psycopg2==2.7.3
+pytz==2017.2
+uWSGI==2.0.15
+django-storages==1.5.1
+boto3==1.4.1
+awscli
+```
 
 ## Issue 29
 
@@ -81,4 +94,3 @@ services:
 La diferencia es debido a que dentro de la máquina esclava no se necesita el contenedor de la base de datos y una diferencia en `.env_vars`, donde `.env_vars` cambia la variable de entorno a la IP de la máquina maestra que posee la base de datos.
 
 6. 
-
