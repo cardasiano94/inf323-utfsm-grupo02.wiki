@@ -124,7 +124,6 @@ services:
     env_file:
       - .env_vars
     environment:
-      DATABASE_URL: postgres://postgres_admin:Bola1@db/postgres_db
       DJANGO_MANAGEPY_MIGRATE: "on"
     links:
       - db:db
@@ -144,7 +143,6 @@ services:
     env_file:
       - ./.env_vars
     environment:
-      DATABASE_URL: postgres://postgres_admin:Bola1@10.10.15.202:5432/postgres_db
       DJANGO_MANAGEPY_MIGRATE: "on"
     ports:
       - "8000:8000"
