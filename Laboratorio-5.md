@@ -154,3 +154,4 @@ upstream django{
     server 10.10.15.195:8000;
 }
 ```
+Luego hacemos ``systemctl restart nginx``, para que los cambios surtan efecto.
