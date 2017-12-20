@@ -25,5 +25,5 @@ systemctl start docker
 systemctl enable docker
 ```
 
-    Para luego poder comprobar que docker funciona y tiene el driver asignado ejecutando: `docker info`
+Para luego poder comprobar que docker funciona y tiene el driver asignado ejecutando: `docker info`
 
