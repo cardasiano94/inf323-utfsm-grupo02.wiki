@@ -14,6 +14,40 @@ boto3==1.4.1
 awscli
 ```
 
+Luego al archivo ``production.py`` se le agrega ``storages`` en la parte de ``INSTALED APPS``obteniendo:
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'storages',
+]
+```
+
+A continuación se agrega la configuración de Amazon S3 al mismo archivo:
+```
+AWS_STORAGE_BUCKET_NAME = 'grupo02.mosorio.me'
+AWS_ACCESS_KEY_ID = os.environ.get('accessKey', '') 
+AWS_SECRET_ACCESS_KEY = os.environ.get('secretAccessKey', '')
+AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
+AWS_LOCATION = 'static'
+AWS_S3_SECURE_URLS = False
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+STATICFILES_DIRS = []
+STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+STATIC_URL = "https://%s/%s/" % (AWS_S3_CUSTOM_DOMAIN, AWS_LOCATION)
+AWS_S3_OBJECT_PARAMETERS = {
+    'CacheControl': 'max-age=86400',
+}
+```
+Como se puede notar las variables ``AWS_ACCESS_KEY_ID `` y ``AWS_SECRET_ACCESS_KEY`` están almacenadas en variables de entorno. Estas variables se definen en el archivo ``.env_vars``, el uso de estas variables esta definido en el archivo ``docker-compose-master.yml`` de la siguiente manera:
+```
+    env_file:
+      - .env_vars
+```
 ## Issue 29
 
 1. Primeramente, para poder crear el contenedor de django dentro de la máquina secundaria, se debe instalar Docker en dicha máquina. Para eso, se instalará _yum-utils_ y _git_ con el comando `yum install yum-utils git` para poder agregar los repositorios de Docker, luego se agregan dichos repositorios y se instala docker con los siguientes comandos:
