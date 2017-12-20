@@ -1,5 +1,5 @@
 ## Issue 28
-
+Primero que nada se configura el archivo ``requirements.txt``
 
 ## Issue 29
 
