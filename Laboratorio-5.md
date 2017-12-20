@@ -51,6 +51,21 @@ Como se puede notar las variables ``AWS_ACCESS_KEY_ID `` y ``AWS_SECRET_ACCESS_K
     env_file:
       - .env_vars
 ```
+
+Una vez configurados todos estos archivos, se procede a generar la imágen y contenedor Docker de Django con el siguiente comando:
+
+```
+docker-compose -f docker-compose-master.yml up --build -d
+```
+
+Luego para realizar el collect static se debe realizar la siguiente función en base al contenedor generado:
+
+```
+docker exec -ti inf323utfsmgrupo02_app_1 /venv/bin/python manage.py collectstatic
+```
+
+en donde inf323utfsmgrupo02_app_1 corresponde al nombre del contenedor generado por el comando anterior.
+
 ## Issue 29
 
 1. Primeramente, para poder crear el contenedor de django dentro de la máquina secundaria, se debe instalar Docker en dicha máquina. Para eso, se instalará _yum-utils_ y _git_ con el comando `yum install yum-utils git` para poder agregar los repositorios de Docker, luego se agregan dichos repositorios y se instala docker con los siguientes comandos:
@@ -145,13 +160,3 @@ Este método de balanceo se basa en hashear cierta información provista por el 
 
 #### IP Hash 
 Este método de balanceo de carga usa un algoritmo que toma la dirección IP de inicio y destino del cliente y servidor, y las combina para generar una llave hash. Esta llave se utiliza para asignar al cliente a un servidor en particular. Como la llave se puede regenerar en caso de que la sesión termine el método puede asegurar que la request del cliente sea dirigida al mismo servidor que estaba utilizando previamente. Ésto es particularmente útil cuando se desea que el cliente se pueda conectar a una sesión que siga activa después de una desconexión.
-
-El método elegido fue IP Hash según las distintas fuentes investigadas, para esto nos vamos al archivo /etc/nginx/sites-available/django_uwsgi.conf donde se modifica la parte que dice ``upstream django`` quedando:
-```
-upstream django{
-    ip_hash;
-    server 127.0.0.1:8000;
-    server 10.10.15.195:8000;
-}
-```
-Luego hacemos ``systemctl restart nginx``, para que los cambios surtan efecto.
