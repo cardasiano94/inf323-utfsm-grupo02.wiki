@@ -138,5 +138,7 @@ El método round-robin es uno de los métodos más simples de balanceo de carga,
 El método de balanceo de carga Least Connections es el método por defecto, ya que, en el mayor de los casos entrega el mejor rendimiento. Este método se encarga de seleccionar el servicio con la menor cantidad de conexiones activas. Considera las conexiones en espera como pertenecientes al servicio, de esta manera, no se abren nuevas conexiones para esos servicios.
 
 #### Hash
+Este método de balanceo se basa en hashear cierta información provista por el cliente y el servicio como la URL, el dominio, la IP de destino, la IP fuente, etc. El servidor que atiende es el que logre el mayor valor hash.
 
 #### IP Hash 
+Este método de balanceo de carga usa un algoritmo que toma la dirección IP de inicio y destino del cliente y servidor, y las combina para generar una llave hash. Esta llave se utiliza para asignar al cliente a un servidor en particular. Como la llave se puede regenerar en caso de que la sesión termine el método puede asegurar que la request del cliente sea dirigida al mismo servidor que estaba utilizando previamente. Ésto es particularmente útil cuando se desea que el cliente se pueda conectar a una sesión que siga activa después de una desconexión.
