@@ -130,3 +130,8 @@ La diferencia es debido a que dentro de la máquina esclava no se necesita el co
 6. 
 
 ## Issue 30
+### Métodos de balanceo
+#### Round‑Robin
+#### Least Connections
+#### Hash
+#### IP Hash 
