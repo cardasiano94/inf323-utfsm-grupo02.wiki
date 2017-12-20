@@ -29,3 +29,56 @@ Para luego poder comprobar que docker funciona y tiene el driver asignado ejecut
 
 4. El siguiente requerimiento para poder levantar el contenedor con django es obtener el repositorio con el Dockerfile, el proyecto de django y el resto de archivos necesarios. Para eso se utiliza `git clone https://github.com/cardasiano94/inf323-utfsm-grupo02.git`
 
+5. Como se debe utilizar una única base de datos (La base de datos de postgres en master), se debe tener un host distinto en la máquina esclavo, de forma que se tendrá que tener una variable de entorno distinta y por ende se tendrán archivos _.yml_ distintos para cada máquina. Para la máquina maestra se tendrá un archivo llamado `docker-compose-master.yml`, el cual tendrá el siguiente contenido:
+
+```
+version: '2'
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: postgres_db
+      POSTGRES_USER: postgres_admin
+      POSTGRES_PASSWORD: Bola1
+    restart: always
+    image: postgres:9.6
+    expose:
+      - "5432"
+  app:
+    build:
+      context: .
+    env_file:
+      - .env_vars
+    environment:
+      DATABASE_URL: postgres://postgres_admin:Bola1@db/postgres_db
+      DJANGO_MANAGEPY_MIGRATE: "on"
+    links:
+      - db:db
+    ports:
+      - "8000:8000"
+```
+
+y un YML para la máquina esclava:
+
+```
+version: '2'
+
+services:
+  app:
+    build:
+      context: .
+    env_file:
+      - ./.env_vars
+    environment:
+      DATABASE_URL: postgres://postgres_admin:Bola1@db/postgres_db
+      DJANGO_MANAGEPY_MIGRATE: "on"
+    links:
+      - db:db
+    ports:
+      - "8000:8000"
+```
+
+La diferencia es debido a que dentro de la máquina esclava no se necesita el contenedor de la base de datos y una diferencia en `.env_vars`, donde `.env_vars` cambia la variable de entorno a la IP de la máquina maestra que posee la base de datos.
+
+6. 
+
