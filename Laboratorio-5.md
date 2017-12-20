@@ -128,3 +128,5 @@ services:
 La diferencia es debido a que dentro de la máquina esclava no se necesita el contenedor de la base de datos y una diferencia en `.env_vars`, donde `.env_vars` cambia la variable de entorno a la IP de la máquina maestra que posee la base de datos.
 
 6. 
+
+## Issue 30
