@@ -92,6 +92,15 @@ systemctl enable docker
 
 Para luego poder comprobar que docker funciona y tiene el driver asignado ejecutando: `docker info`
 
+3. Una vez instalado Docker, se debe hacer lo mismo con _Docker-compose_. Para eso se ejecutan los siguientes comandos dados en la documentación oficial:
+
+```
+sudo curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+```
+
+para luego comprobar que se instaló correctamente con el comando `docker-compose --version`
+
 4. El siguiente requerimiento para poder levantar el contenedor con django es obtener el repositorio con el Dockerfile, el proyecto de django y el resto de archivos necesarios. Para eso se utiliza `git clone https://github.com/cardasiano94/inf323-utfsm-grupo02.git`
 
 5. Como se debe utilizar una única base de datos (La base de datos de postgres en master), se debe tener un host distinto en la máquina esclavo, de forma que se tendrá que tener una variable de entorno distinta y por ende se tendrán archivos _.yml_ distintos para cada máquina. Para la máquina maestra se tendrá un archivo llamado `docker-compose-master.yml`, el cual tendrá el siguiente contenido:
@@ -135,17 +144,38 @@ services:
     env_file:
       - ./.env_vars
     environment:
-      DATABASE_URL: postgres://postgres_admin:Bola1@db/postgres_db
+      DATABASE_URL: postgres://postgres_admin:Bola1@10.10.15.202:5432/postgres_db
       DJANGO_MANAGEPY_MIGRATE: "on"
-    links:
-      - db:db
     ports:
       - "8000:8000"
 ```
 
 La diferencia es debido a que dentro de la máquina esclava no se necesita el contenedor de la base de datos y una diferencia en `.env_vars`, donde `.env_vars` cambia la variable de entorno a la IP de la máquina maestra que posee la base de datos.
 
-6. 
+6. Una vez listos los _.yml_, el Dockerfile y el repositorio clonado dentro de la máquina esclava, se procede a realizar la imágen y contenedor utilizando un comando similar al caso anterior:
+
+```
+docker-compose -f docker-compose-slave.yml up --build -d
+```
+
+7. Una vez creada la imágen y contenedor, se procede a realizar el collectstatic de la misma forma que se hice en la otra máquina:
+
+```
+docker exec -ti inf323utfsmgrupo02_app_1 /venv/bin/python manage.py collectstatic
+```
+
+8. Luego para crear el superusuario se debe realizar una migración, para eso se debe realizar el siguiente commando:
+
+```
+docker exec -ti inf323utfsmgrupo02_app_1 /venv/bin/python manage.py migrate
+```
+
+Después se debe ejecutar el comando normal para crear el superusuario:
+
+```
+docker exec -ti inf323utfsmgrupo02_app_1 /venv/bin/python manage.py createsuperuser
+```
+
 
 ## Issue 30
 ### Métodos de balanceo
