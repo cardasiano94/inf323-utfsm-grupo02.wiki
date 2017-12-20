@@ -188,3 +188,15 @@ Este método de balanceo se basa en hashear cierta información provista por el 
 
 #### IP Hash 
 Este método de balanceo de carga usa un algoritmo que toma la dirección IP de inicio y destino del cliente y servidor, y las combina para generar una llave hash. Esta llave se utiliza para asignar al cliente a un servidor en particular. Como la llave se puede regenerar en caso de que la sesión termine el método puede asegurar que la request del cliente sea dirigida al mismo servidor que estaba utilizando previamente. Ésto es particularmente útil cuando se desea que el cliente se pueda conectar a una sesión que siga activa después de una desconexión.
+
+El método elegido fue IP Hash según las distintas fuentes investigadas, para esto nos vamos al archivo /etc/nginx/sites-available/django_uwsgi.conf donde se modifica la parte que dice upstream django quedando:
+
+```
+upstream django{
+    ip_hash;
+    server 127.0.0.1:8000;
+    server 10.10.15.195:8000;
+}
+```
+
+Luego hacemos systemctl restart nginx, para que los cambios surtan efecto.
