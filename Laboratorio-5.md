@@ -132,6 +132,8 @@ La diferencia es debido a que dentro de la máquina esclava no se necesita el co
 ## Issue 30
 ### Métodos de balanceo
 #### Round‑Robin
+El método round-robin es uno de los métodos más simples de balanceo de carga, éste lleva las request de los clientes a cada servidor en turno en la lista de servidores en el grupo (una vez llegue al último vuelve a partir por el primero).
+
 #### Least Connections
 #### Hash
 #### IP Hash 
