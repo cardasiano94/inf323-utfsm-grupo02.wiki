@@ -189,7 +189,7 @@ Este método de balanceo se basa en hashear cierta información provista por el 
 #### IP Hash 
 Este método de balanceo de carga usa un algoritmo que toma la dirección IP de inicio y destino del cliente y servidor, y las combina para generar una llave hash. Esta llave se utiliza para asignar al cliente a un servidor en particular. Como la llave se puede regenerar en caso de que la sesión termine el método puede asegurar que la request del cliente sea dirigida al mismo servidor que estaba utilizando previamente. Ésto es particularmente útil cuando se desea que el cliente se pueda conectar a una sesión que siga activa después de una desconexión.
 
-El método elegido fue IP Hash según las distintas fuentes investigadas, para esto nos vamos al archivo /etc/nginx/sites-available/django_uwsgi.conf donde se modifica la parte que dice upstream django quedando:
+*El método elegido fue IP Hash según las distintas fuentes investigadas, para esto nos vamos al archivo /etc/nginx/sites-available/django_uwsgi.conf donde se modifica la parte que dice upstream django quedando:
 
 ```
 upstream django{
@@ -200,3 +200,7 @@ upstream django{
 ```
 
 Luego hacemos systemctl restart nginx, para que los cambios surtan efecto.
+
+* Para comprobar que el balanceo de cargas funciona, ejecutamos `docker-compose -f docker-compose-master.yml/docker-compose-slave.yml up` en cada máquina con su respectivo _.yml_ dentro de los directorios `/home/administrador/inf323-utfsm-grupo02/` y `/home/inf323-utfsm-grupo02` en la máquina pública y privada respectivamente.
+
+* Se escogió Round Robin para poder comprobar que el balanceo de cargas funciona, puesto que de esta forma es más fácil de ver en los logs que las consultas se redirijan adecuadamente, para escoger Round-Robin, bastaba con no especificar el algoritmo de balanceo.
